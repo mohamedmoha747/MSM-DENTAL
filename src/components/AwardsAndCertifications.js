@@ -1,14 +1,25 @@
 'use client';
 
 import React, { useRef, useState, useEffect } from "react";
+import axios from "axios";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const AwardsAndCertifications = () => {
   const scrollRef = useRef(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
+  const [savedAwards, setSavedAwards] = useState([]);
 
-  const certifications = [
+  const staticAwards = [
+    {
+      id: 4,
+      title: "39th IDA Tamil Nadu State Conference 2026",
+      images: [
+        "/images/award/ida-tn-2026-1.jpg",
+        "/images/award/ida-tn-2026-2.jpg",
+        "/images/award/ida-tn-2026-3.jpg",
+      ],
+    },
     {
       id: 1,
       title: "Best Dental Clinic 2023",
@@ -30,6 +41,15 @@ const AwardsAndCertifications = () => {
 
   ];
 
+  const certifications = [
+    ...staticAwards,
+    ...savedAwards.map((award) => ({
+      id: award._id,
+      title: award.title,
+      images: [award.image],
+    })),
+  ];
+
   const checkScroll = () => {
     const el = scrollRef.current;
     if (!el) return;
@@ -40,10 +60,19 @@ const AwardsAndCertifications = () => {
   };
 
   useEffect(() => {
+    axios
+      .get("/api/awards")
+      .then((response) => {
+        setSavedAwards(Array.isArray(response.data) ? response.data : []);
+      })
+      .catch(() => setSavedAwards([]));
+  }, []);
+
+  useEffect(() => {
     checkScroll();
     window.addEventListener("resize", checkScroll);
     return () => window.removeEventListener("resize", checkScroll);
-  }, []);
+  }, [certifications.length]);
 
   // 🔥 PERFECT SCROLL (ONE FULL SLIDE)
   const scroll = (dir) => {
@@ -93,27 +122,19 @@ const AwardsAndCertifications = () => {
               >
                 <div className="bg-white rounded-xl shadow-lg overflow-hidden">
 
-                  {/* IMAGE ROW */}
-                  <div className="flex flex-col md:flex-row">
-
-                    {/* AWARD */}
-                    <div className="w-full md:w-1/2 h-64 md:h-96 p-4 md:p-6 bg-gray-100 flex items-center justify-center">
-                      <img
-                        src={cert.awardImage}
-                        alt=""
-                        className="w-full h-full object-contain"
-                      />
-                    </div>
-
-                    {/* CERTIFICATE */}
-                    <div className="w-full md:w-1/2 h-64 md:h-96 p-4 md:p-6 bg-gray-100 flex items-center justify-center">
-                      <img
-                        src={cert.certificateImage}
-                        alt=""
-                        className="w-full h-full object-contain"
-                      />
-                    </div>
-
+                  <div className={cert.images ? "grid grid-cols-1 md:grid-cols-3 gap-3 p-4 bg-gray-100" : "flex flex-col md:flex-row"}>
+                    {(cert.images || [cert.awardImage, cert.certificateImage]).map((src) => (
+                      <div
+                        key={src}
+                        className={cert.images ? "h-56 md:h-80 flex items-center justify-center" : "w-full md:w-1/2 h-64 md:h-96 p-4 md:p-6 bg-gray-100 flex items-center justify-center"}
+                      >
+                        <img
+                          src={src}
+                          alt={cert.title}
+                          className="w-full h-full object-contain"
+                        />
+                      </div>
+                    ))}
                   </div>
 
                   {/* TITLE */}

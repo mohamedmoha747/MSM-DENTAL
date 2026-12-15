@@ -11,7 +11,10 @@ export const metadata = {
   robots: 'index, follow',
   manifest: '/manifest.json',
   icons: {
-    icon: '/favicon.ico',
+    icon: [
+      { url: '/images/logo.png', type: 'image/png' },
+      { url: '/favicon.ico' },
+    ],
     apple: '/logo192.png',
   },
   alternates: {

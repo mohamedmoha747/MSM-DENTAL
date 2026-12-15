@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { motion } from 'framer-motion';
+import AdminAwards from './admin/AdminAwards';
 
 const Admin = () => {
   const [appointments, setAppointments] = useState([]);
@@ -18,6 +19,7 @@ const Admin = () => {
   const [errorMessage, setErrorMessage] = useState('');
   const [authenticated, setAuthenticated] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [adminMenu, setAdminMenu] = useState('appointments');
 
   // Filter states
   const [searchQuery, setSearchQuery] = useState('');
@@ -433,6 +435,8 @@ const Admin = () => {
             🏥 Admin Dashboard
           </h2>
           <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 w-full sm:w-auto">
+            {adminMenu === 'appointments' && (
+            <>
             <button
               onClick={() => {
                 fetchAppointments(1);
@@ -456,6 +460,8 @@ const Admin = () => {
             >
               📥 Export CSV
             </button>
+            </>
+            )}
             <button
               onClick={() => {
                 setAuthenticated(false);
@@ -469,6 +475,26 @@ const Admin = () => {
           </div>
         </motion.div>
 
+        <div className="flex gap-2 mb-6">
+          <button
+            type="button"
+            onClick={() => setAdminMenu('appointments')}
+            className={`px-4 py-2 rounded-lg font-semibold text-sm ${adminMenu === 'appointments' ? 'bg-blue-600 text-white' : 'border-2 border-blue-600 text-blue-600'}`}
+          >
+            Appointments
+          </button>
+          <button
+            type="button"
+            onClick={() => setAdminMenu('awards')}
+            className={`px-4 py-2 rounded-lg font-semibold text-sm ${adminMenu === 'awards' ? 'bg-blue-600 text-white' : 'border-2 border-blue-600 text-blue-600'}`}
+          >
+            Awards
+          </button>
+        </div>
+
+        {adminMenu === 'awards' && <AdminAwards />}
+
+        <div className={adminMenu === 'awards' ? 'hidden' : undefined}>
         {/* Dashboard Stats */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -948,6 +974,7 @@ const Admin = () => {
             </button>
           </motion.div>
         )}
+        </div>
       </div>
 
       {/* Notes Modal */}
