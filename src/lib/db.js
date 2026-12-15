@@ -52,3 +52,11 @@ export function safeMessage(error) {
   }
   return message;
 }
+
+export function safeDetail(error) {
+  const raw = [error?.name, error?.code, error?.message].filter(Boolean).join(' ');
+  return raw
+    .replace(/\/\/[^/\s:]+:[^@\s]+@/g, '//***:***@')
+    .replace(/mongodb(\+srv)?:\/\/\S+/gi, 'mongodb://***')
+    .slice(0, 240);
+}

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { safeMessage } from '../../../src/lib/db';
+import { safeDetail, safeMessage } from '../../../src/lib/db';
 import { createReview, listReviews } from '../../../src/lib/reviews';
 
 export const dynamic = 'force-dynamic';
@@ -8,7 +8,10 @@ export async function GET() {
   try {
     return NextResponse.json(await listReviews());
   } catch (error) {
-    return NextResponse.json({ message: safeMessage(error) }, { status: 500 });
+    return NextResponse.json(
+      { message: safeMessage(error), detail: safeDetail(error) },
+      { status: 500 }
+    );
   }
 }
 
