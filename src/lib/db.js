@@ -1,4 +1,7 @@
+import dns from 'dns';
 import mongoose from 'mongoose';
+
+dns.setDefaultResultOrder('ipv4first');
 
 const globalCache = globalThis;
 
@@ -17,10 +20,16 @@ export async function connectDB() {
   }
 
   if (!globalCache.mongooseCache.promise) {
-    globalCache.mongooseCache.promise = mongoose.connect(uri, {
-      serverSelectionTimeoutMS: 8000,
-      bufferCommands: false,
-    });
+    globalCache.mongooseCache.promise = mongoose
+      .connect(uri, {
+        serverSelectionTimeoutMS: 10000,
+        family: 4,
+        bufferCommands: false,
+      })
+      .catch((error) => {
+        globalCache.mongooseCache.promise = null;
+        throw error;
+      });
   }
 
   globalCache.mongooseCache.conn = await globalCache.mongooseCache.promise;
@@ -29,8 +38,17 @@ export async function connectDB() {
 
 export function safeMessage(error) {
   const message = String(error?.message || 'Internal server error');
-  if (/mongo|ENOTFOUND|ETIMEOUT|ECONNREFUSED|querySrv|MONGO_URI/i.test(message)) {
-    return 'Database is unavailable. Check the MONGO_URI setting.';
+  if (/authentication failed|bad auth/i.test(message)) {
+    return 'Database username or password was rejected. Check the MONGO_URI value.';
+  }
+  if (/ENOTFOUND|querySrv/i.test(message)) {
+    return 'Database host was not found. Check the MONGO_URI host.';
+  }
+  if (/MONGO_URI is not configured/i.test(message)) {
+    return 'MONGO_URI is not set on the server.';
+  }
+  if (/mongo|ETIMEOUT|ECONNREFUSED|timed out|whitelist|server selection/i.test(message)) {
+    return 'Database is unavailable. The server could not reach MongoDB.';
   }
   return message;
 }
