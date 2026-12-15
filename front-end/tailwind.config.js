@@ -1,17 +1,29 @@
 /** @type {import('tailwindcss').Config} */
+
+// Sampled from the provided swatch: main #2f6bff, darker bar #2456e0
+const brandBlue = {
+  50: '#eef3ff',
+  100: '#dce7ff',
+  200: '#c0d4ff',
+  300: '#94b4ff',
+  400: '#6b92ff',
+  500: '#2f6bff',
+  600: '#2456e0',
+  700: '#1c45b8',
+  800: '#173892',
+  900: '#142f78',
+  950: '#0d1c4a',
+};
+
 module.exports = {
-  content: ["./src/**/*.{js,jsx,ts,tsx}"],
+  content: ["./app/**/*.{js,jsx}", "./src/**/*.{js,jsx}"],
   darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        primary: {
-          50: '#f0f9ff',
-          100: '#e0f2fe',
-          500: '#2563eb',
-          600: '#1d4ed8',
-          700: '#1e40af',
-        },
+        primary: brandBlue,
+        blue: brandBlue,
+        sky: brandBlue,
         accent: {
           50: '#f5f5f5',
           100: '#e6f7ff',

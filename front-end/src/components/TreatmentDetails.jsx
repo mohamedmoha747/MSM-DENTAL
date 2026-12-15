@@ -1,10 +1,14 @@
-import React, { useEffect } from 'react';
-import { Link, useParams, useLocation } from 'react-router-dom';
+'use client';
+
+import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { useParams } from 'next/navigation';
+import { slugify } from '../utils/slug';
 
 const treatments = {
   'teeth-whitening': {
     title: 'Teeth Whitening',
-    banner: process.env.PUBLIC_URL + '/images/Teeth-Whitening.jpeg',
+    banner: '/images/Teeth-Whitening.jpeg',
     shortDescription:
       'A gentle, effective treatment that brightens your smile safely and quickly.',
     longDescription:
@@ -24,7 +28,7 @@ const treatments = {
   },
   'orthodontic-treatment': {
     title: 'Orthodontic Treatment',
-    banner: process.env.PUBLIC_URL + '/images/Orthodontic.jpeg',
+    banner: '/images/Orthodontic.jpeg',
     shortDescription:
       'A full orthodontic plan to align teeth and improve bite for a healthier smile.',
     longDescription:
@@ -44,7 +48,7 @@ const treatments = {
   },
   'dental-implants': {
     title: 'Dental Implants',
-    banner: process.env.PUBLIC_URL + '/images/Dental-implants.jpeg',
+    banner: '/images/Dental-implants.jpeg',
     shortDescription:
       'A permanent tooth replacement option that looks and feels natural.',
     longDescription:
@@ -64,7 +68,7 @@ const treatments = {
   },
   'cosmetic-dentistry': {
     title: 'Cosmetic Dentistry',
-    banner: process.env.PUBLIC_URL + '/images/Costemic-dentistry.jpeg',
+    banner: '/images/Costemic-dentistry.jpeg',
     shortDescription:
       'A tailored cosmetic plan to enhance appearance and confidence with natural results.',
     longDescription:
@@ -84,7 +88,7 @@ const treatments = {
   },
   'root-canal-treatment': {
     title: 'Root Canal Treatment',
-    banner: process.env.PUBLIC_URL + '/images/ROOT-CANEL.jpeg',
+    banner: '/images/ROOT-CANEL.jpeg',
     shortDescription:
       'A comfortable, tooth-saving procedure that relieves pain and protects dental health.',
     longDescription:
@@ -104,7 +108,7 @@ const treatments = {
   },
   'wisdom-tooth-extraction': {
     title: 'Wisdom Tooth Extraction',
-    banner: process.env.PUBLIC_URL + '/images/wisdom-tooth-extraction.png',
+    banner: '/images/wisdom-tooth-extraction.png',
     shortDescription:
       'Safe and comfortable removal of wisdom teeth to prevent complications.',
     longDescription:
@@ -124,7 +128,7 @@ const treatments = {
   },
   'jaw-surgery': {
     title: 'Jaw Surgery',
-    banner: process.env.PUBLIC_URL + '/images/jaw-surgery.png',
+    banner: '/images/jaw-surgery.png',
     shortDescription:
       'Orthognathic surgery to correct jaw alignment and improve facial harmony.',
     longDescription:
@@ -144,7 +148,7 @@ const treatments = {
   },
   'bone-grafting': {
     title: 'Bone Grafting',
-    banner: process.env.PUBLIC_URL + '/images/bone-grafting.png',
+    banner: '/images/bone-grafting.png',
     shortDescription:
       'Restore jawbone density for successful dental implants and oral health.',
     longDescription:
@@ -164,7 +168,7 @@ const treatments = {
   },
   'facial-trauma-treatment': {
     title: 'Facial Trauma Treatment',
-    banner: process.env.PUBLIC_URL + '/images/Facial-Trauma-Treatment.png',
+    banner: '/images/Facial-Trauma-Treatment.png',
     shortDescription:
       'Comprehensive care for facial injuries to restore function and appearance.',
     longDescription:
@@ -184,7 +188,7 @@ const treatments = {
   },
   'gum-treatment': {
     title: 'Gum Treatment',
-    banner: process.env.PUBLIC_URL + '/images/Gum-Treatment.png',
+    banner: '/images/Gum-Treatment.png',
     shortDescription:
       'Periodontal care to maintain healthy gums and prevent tooth loss.',
     longDescription:
@@ -204,7 +208,7 @@ const treatments = {
   },
   'cyst-tumor-removal': {
     title: 'Cyst Tumor Removal',
-    banner: process.env.PUBLIC_URL + '/images/Cyst-Tumor-Removal.png',
+    banner: '/images/Cyst-Tumor-Removal.png',
     shortDescription:
       'Safe surgical removal of oral cysts and tumors for optimal health.',
     longDescription:
@@ -224,7 +228,7 @@ const treatments = {
   },
   'general-dentistry': {
     title: 'General Dentistry',
-    banner: process.env.PUBLIC_URL + '/images/general-dentistry.png',
+    banner: '/images/General-dentistry.jpeg',
     shortDescription:
       'Routine care and preventive treatments for optimal oral health.',
     longDescription:
@@ -244,7 +248,7 @@ const treatments = {
   },
   'crown-and-bridges': {
     title: 'Crown and Bridges',
-    banner: process.env.PUBLIC_URL + '/images/crown-bridges.png',
+    banner: '/images/crown-bridges.jpeg',
     shortDescription:
       'Restore damaged teeth and fill gaps with natural-looking solutions.',
     longDescription:
@@ -264,7 +268,7 @@ const treatments = {
   },
   'orthodontic-braces': {
     title: 'Orthodontic Braces',
-    banner: process.env.PUBLIC_URL + '/images/orthodontic-braces.png',
+    banner: '/images/Orthodontic.jpeg',
     shortDescription:
       'Align teeth and correct bite issues for a confident smile.',
     longDescription:
@@ -284,7 +288,7 @@ const treatments = {
   },
   'aligners': {
     title: 'Aligners',
-    banner: process.env.PUBLIC_URL + '/images/aligners.png',
+    banner: '/images/Aligners.jpeg',
     shortDescription:
       'Discrete and comfortable teeth straightening solution.',
     longDescription:
@@ -304,7 +308,7 @@ const treatments = {
   },
   'facial-bone-fractures': {
     title: 'Facial Bone Fractures',
-    banner: process.env.PUBLIC_URL + '/images/facial-bone-fractures.png',
+    banner: '/images/Facial-Bone.jpeg',
     shortDescription:
       'Expert surgical repair of jaw and facial bone injuries.',
     longDescription:
@@ -324,7 +328,7 @@ const treatments = {
   },
   'orthognathic-surgeries': {
     title: 'Orthognathic Surgeries',
-    banner: process.env.PUBLIC_URL + '/images/orthognathic-surgeries.png',
+    banner: '/images/orthognathic.png',
     shortDescription:
       'Corrective jaw surgery for proper alignment and function.',
     longDescription:
@@ -344,7 +348,7 @@ const treatments = {
   },
   'oral-and-facial-cyst-tumors': {
     title: 'Oral and Facial Cyst & Tumors',
-    banner: process.env.PUBLIC_URL + '/images/cyst-tumors.png',
+    banner: '/images/cyst-tumors.jpeg',
     shortDescription:
       'Safe removal of oral cysts and facial tumors.',
     longDescription:
@@ -365,16 +369,24 @@ const treatments = {
 };
 
 const TreatmentDetails = () => {
-  const { name } = useParams();
-  const location = useLocation();
-  const passedTreatment = location.state?.treatment;
-  
-  // Use passed treatment data if available, otherwise look up in treatments object
-  let treatment = passedTreatment;
-  
-  if (!treatment) {
-    treatment = treatments[name?.toLowerCase()];
-  }
+  const params = useParams();
+  const name = Array.isArray(params?.name) ? params.name[0] : params?.name;
+  const [passedTreatment, setPassedTreatment] = useState(null);
+
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem('msm-selected-treatment');
+      if (!saved) return;
+      const parsed = JSON.parse(saved);
+      const slug = slugify(name);
+      const parsedSlug = slugify(parsed?.name);
+      if (parsedSlug === slug) setPassedTreatment(parsed);
+    } catch (error) {
+      setPassedTreatment(null);
+    }
+  }, [name]);
+
+  const treatment = treatments[slugify(name)] || passedTreatment;
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -389,7 +401,7 @@ const TreatmentDetails = () => {
             We could not find that treatment. Please return to the treatments section and choose another option.
           </p>
           <Link
-            to="/"
+            href="/"
             className="inline-flex items-center justify-center rounded-full bg-primary-600 px-6 py-3 text-white transition hover:bg-primary-700"
           >
             Back to Home
@@ -426,7 +438,7 @@ const TreatmentDetails = () => {
             <h2 className="text-2xl sm:text-3xl font-semibold">What to expect</h2>
           </div>
           <Link
-            to="/"
+            href="/"
             className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-medium text-slate-900 shadow-sm transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
           >
             Back to Home

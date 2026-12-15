@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import AdminAppointments from './AdminAppointments';
@@ -13,7 +15,7 @@ const AdminDashboard = () => {
   const fetchDashboardStats = async () => {
     setLoading(true);
     try {
-      const response = await axios.get(`${process.env.REACT_APP_API_URL}/api/appointments/stats/dashboard`);
+      const response = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/api/appointments/stats/dashboard`);
       setStats(response.data);
     } catch (error) {
       console.error('Dashboard stats error:', error);

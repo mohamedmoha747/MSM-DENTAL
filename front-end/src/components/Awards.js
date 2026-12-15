@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useRef, useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -13,14 +15,14 @@ const Awards = () => {
       title: 'CME PROGRAM CERTIFICATE',
       description: 'Recognized for excellence in patient care',
       year: 2023,
-      image: process.env.PUBLIC_URL + '/images/cme-award.png',
+      image: '/images/cme-award.png',
     },
     {
       id: 2,
       title: 'Excellence Doctor Award',
       description: 'Awarded for advanced implant treatments',
       year: 2022,
-      image: process.env.PUBLIC_URL +'/images/ECA-AWARD.png',
+      image: '/images/ECA-AWARD.png',
     },
     {
       id: 3,

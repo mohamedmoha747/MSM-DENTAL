@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 
@@ -13,7 +15,7 @@ const AdminTreatments = () => {
   const fetchTreatments = async () => {
     setLoading(true);
     try {
-      const response = await axios.get(`${process.env.REACT_APP_API_URL}/api/treatments`);
+      const response = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/api/treatments`);
       setTreatments(Array.isArray(response.data) ? response.data : []);
     } catch (error) {
       console.error('Fetch treatments failed:', error);
@@ -36,7 +38,7 @@ const AdminTreatments = () => {
   const handleDelete = async (id) => {
     if (!window.confirm('Delete this treatment?')) return;
     try {
-      await axios.delete(`${process.env.REACT_APP_API_URL}/api/treatments/${id}`);
+      await axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/api/treatments/${id}`);
       setFeedback('Treatment deleted successfully.');
       fetchTreatments();
     } catch (error) {
@@ -55,10 +57,10 @@ const AdminTreatments = () => {
 
     try {
       if (editingId) {
-        await axios.put(`${process.env.REACT_APP_API_URL}/api/treatments/${editingId}`, formValues);
+        await axios.put(`${process.env.NEXT_PUBLIC_API_URL}/api/treatments/${editingId}`, formValues);
         setFeedback('Treatment updated successfully.');
       } else {
-        await axios.post(`${process.env.REACT_APP_API_URL}/api/treatments`, formValues);
+        await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/api/treatments`, formValues);
         setFeedback('New treatment added successfully.');
       }
 

@@ -1,5 +1,7 @@
+'use client';
+
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 
 const Footer = () => {
@@ -55,7 +57,7 @@ const Footer = () => {
                 className="w-10 h-10 md:w-12 md:h-12 rounded-md object-cover border border-white/30"
               />
               <div>
-                <h3 className="text-lg md:text-xl font-bold text-blue-600 dark:text-blue-400">MSM Dental and Faciomaxillary Centre</h3>
+                <h3 className="text-lg md:text-xl font-bold text-white">MSM Dental and Faciomaxillary Centre</h3>
                 <p className="text-blue-100 text-sm md:text-base mt-1">
                   Excellence in dental care with modern technology and compassionate service.
                 </p>
@@ -70,7 +72,7 @@ const Footer = () => {
               {footerLinks.map((link) => (
                 <li key={link.path}>
                   <Link
-                    to={link.path}
+                    href={link.path}
                     className="text-blue-100 hover:text-white smooth-underline transition-colors text-sm md:text-base"
                   >
                     {link.name}

@@ -1,5 +1,7 @@
+'use client';
+
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 
 const Hero = () => {
@@ -48,7 +50,7 @@ const Hero = () => {
                 Book Appointment
               </a>
               <Link
-                to="/about"
+                href="/about"
                 className="border-2 border-primary-500 text-primary-500 dark:text-primary-400 dark:border-primary-400 px-6 md:px-8 py-3 md:py-4 rounded-lg font-semibold transition-all hover:bg-primary-500 hover:text-white dark:hover:bg-primary-400 dark:hover:text-slate-900 text-base md:text-lg text-center"
               >
                 Learn More

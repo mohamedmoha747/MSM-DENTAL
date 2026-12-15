@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useRef, useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -10,20 +12,20 @@ const AwardsAndCertifications = () => {
     {
       id: 1,
       title: "Best Dental Clinic 2023",
-      awardImage: process.env.PUBLIC_URL + "/images/award/award-image.png",
-      certificateImage: process.env.PUBLIC_URL + "/images/award/certificate-1.png",
+      awardImage: "/images/award/award-image.png",
+      certificateImage: "/images/award/certificate-1.png",
     },
     {
       id: 2,
       title: "Excellence in Implantology",
-      awardImage: process.env.PUBLIC_URL + "/images/award/ECA-AWARD.png",
-      certificateImage: process.env.PUBLIC_URL + "/images/award/certificate-2.png",
+      awardImage: "/images/award/ECA-AWARD.png",
+      certificateImage: "/images/award/certificate-2.png",
     },
     {
       id: 3,
       title: "Top Cosmetic Dentistry",
-      awardImage: process.env.PUBLIC_URL + "/images/award/cme-award.png",
-      certificateImage: process.env.PUBLIC_URL + "/images/award/certificate-3.png",
+      awardImage: "/images/award/cme-award.png",
+      certificateImage: "/images/award/certificate-3.png",
     },
 
   ];

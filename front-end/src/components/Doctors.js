@@ -1,7 +1,9 @@
+'use client';
+
 import React from 'react';
 import { motion } from 'framer-motion';
 
-const defaultDoctorImage = process.env.PUBLIC_URL + '/images/default-doctor.svg';
+const defaultDoctorImage = '/images/default-doctor.svg';
 
 const Doctors = () => {
   const doctors = [
@@ -10,7 +12,7 @@ const Doctors = () => {
       qualifications: 'BDS., MDS (OMFS), F. Implantology',
       specialization: 'Consultant Oral Maxillofacial Surgeon & Implantologist',
       regNo: 'Reg. No: 19469',
-      image: process.env.PUBLIC_URL + '/images/sammer.jpeg',
+      image: '/images/sammer.jpeg',
       color: 'from-blue-500 to-cyan-500'
     },
     {

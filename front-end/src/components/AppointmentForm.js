@@ -1,8 +1,10 @@
+'use client';
+
 import React, { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
 import { motion } from 'framer-motion';
 
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
 
 // Doctor availability configuration (constant outside component)
 const doctorAvailability = {
@@ -220,7 +222,12 @@ const AppointmentForm = () => {
       console.error('Failed to fetch slots:', error);
       setBookedSlots([]);
       setAvailableSlots([]);
-      setSlotsError(error.response?.data?.message || 'Unable to load available slots');
+      const localSlots = getAllScheduleSlots();
+      setSlotsError(
+        localSlots.length
+          ? ''
+          : 'Unable to load live availability. Please call the clinic to confirm a time.'
+      );
     } finally {
       setSlotsLoading(false);
     }
@@ -335,7 +342,7 @@ const AppointmentForm = () => {
   };
 
   return (
-    <section id="appointment" className="py-16 md:py-20 lg:py-24 px-4 bg-accent-100 dark:bg-slate-900">
+    <section id="appointment" className="scroll-mt-24 py-16 md:py-20 lg:py-24 px-4 bg-accent-100 dark:bg-slate-900">
       <div className="container mx-auto max-w-2xl">
         <motion.div
           initial="hidden"

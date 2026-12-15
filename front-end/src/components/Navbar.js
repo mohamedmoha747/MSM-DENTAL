@@ -1,12 +1,15 @@
+'use client';
+
 import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useTheme } from '../context/ThemeContext';
 import { motion } from 'framer-motion';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { darkMode, toggleDarkMode } = useTheme();
-  const location = useLocation();
+  const pathname = usePathname() || '/';
 
   const navLinks = [
     { name: 'Home', path: '/' },
@@ -16,9 +19,8 @@ const Navbar = () => {
     { name: 'Contact', path: '/contact' },
   ];
 
-  const isActive = (path) => location.pathname === path;
+  const isActive = (path) => pathname === path;
 
-  const isAdminRoute = location.pathname === '/admin';
   const navContainerClass = darkMode
     ? 'border-b border-slate-800 bg-slate-950/95 shadow-sm'
     : 'border-b border-slate-200 bg-white shadow-sm';
@@ -38,7 +40,7 @@ const Navbar = () => {
         <div className="container mx-auto px-4 py-3 md:py-4">
           <div className="flex justify-between items-center">
             {/* Logo */}
-            <Link to="/" className="flex items-center space-x-3">
+            <Link href="/" className="flex items-center space-x-3">
               <img
                 src="/images/logo.png"
                 alt="MSM Dental Logo"
@@ -62,7 +64,7 @@ const Navbar = () => {
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
-                  to={link.path}
+                  href={link.path}
                   className={`smooth-underline transition-colors text-sm lg:text-base ${
                     isActive(link.path) ? navLinkActive : navLinkInactive
                   }`}
@@ -72,7 +74,7 @@ const Navbar = () => {
               ))}
             </div>
 
-            {/* Theme & Admin & Hamburger */}
+            {/* Theme & Hamburger */}
             <div className="flex items-center space-x-2 md:space-x-4">
               {/* Theme Toggle */}
               <button
@@ -81,16 +83,6 @@ const Navbar = () => {
               >
                 {darkMode ? '🌙' : '☀️'}
               </button>
-
-              {/* Admin Link */}
-              {!isAdminRoute && (
-                <Link
-                  to="/admin"
-                  className="hidden sm:block gradient-btn text-sm px-3 py-2 md:px-4 md:py-2"
-                >
-                  LOGIN
-                </Link>
-              )}
 
               {/* Hamburger Menu */}
               <button
@@ -121,7 +113,7 @@ const Navbar = () => {
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
-                  to={link.path}
+                  href={link.path}
                   onClick={() => setIsOpen(false)}
                   className={`block py-3 px-4 rounded-lg transition-all text-sm md:text-base ${
                     isActive(link.path)
@@ -132,13 +124,6 @@ const Navbar = () => {
                   {link.name}
                 </Link>
               ))}
-              <Link
-                to="/admin"
-                onClick={() => setIsOpen(false)}
-                className="block gradient-btn text-center text-sm md:text-base"
-              >
-                LOGIN
-              </Link>
             </motion.div>
           )}
         </div>

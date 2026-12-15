@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { motion } from 'framer-motion';
@@ -70,7 +72,7 @@ const Admin = () => {
   const fetchDashboardStats = async () => {
     try {
       const response = await axios.get(
-        `${process.env.REACT_APP_API_URL}/api/appointments/stats/dashboard`
+        `${process.env.NEXT_PUBLIC_API_URL}/api/appointments/stats/dashboard`
       );
       setStats(response.data);
     } catch (error) {
@@ -117,7 +119,7 @@ const Admin = () => {
     try {
       const queryString = buildQueryParams(page);
       const response = await axios.get(
-        `${process.env.REACT_APP_API_URL}/api/appointments?${queryString}`
+        `${process.env.NEXT_PUBLIC_API_URL}/api/appointments?${queryString}`
       );
       setAppointments(response.data.appointments);
       setTotalPages(response.data.pagination.pages);
@@ -132,7 +134,7 @@ const Admin = () => {
   const deleteAppointment = async (id) => {
     if (window.confirm('Are you sure you want to delete this appointment?')) {
       try {
-        await axios.delete(`${process.env.REACT_APP_API_URL}/api/appointments/${id}`);
+        await axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/api/appointments/${id}`);
         alert('✅ Appointment deleted');
         fetchAppointments(1);
         fetchDashboardStats();
@@ -146,7 +148,7 @@ const Admin = () => {
   const updateStatus = async (id, newStatus) => {
     try {
       await axios.put(
-        `${process.env.REACT_APP_API_URL}/api/appointments/${id}/status`,
+        `${process.env.NEXT_PUBLIC_API_URL}/api/appointments/${id}/status`,
         { status: newStatus }
       );
       fetchAppointments(currentPage);
@@ -167,7 +169,7 @@ const Admin = () => {
   const saveNotes = async () => {
     try {
       await axios.put(
-        `${process.env.REACT_APP_API_URL}/api/appointments/${selectedAppointmentId}/notes`,
+        `${process.env.NEXT_PUBLIC_API_URL}/api/appointments/${selectedAppointmentId}/notes`,
         { notes: notesText }
       );
       alert('✅ Notes saved');
@@ -251,7 +253,7 @@ const Admin = () => {
     setBookingSlotsError('');
 
     try {
-      const response = await axios.get(`${process.env.REACT_APP_API_URL}/api/available-slots`, {
+      const response = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/api/available-slots`, {
         params: { date, branch, doctor },
       });
 
@@ -313,7 +315,7 @@ const Admin = () => {
 
     try {
       console.log('Button clicked');
-      await axios.post(`${process.env.REACT_APP_API_URL}/api/appointments`, bookingFormData);
+      await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/api/appointments`, bookingFormData);
       setBookingMessageType('success');
       setBookingMessage('Appointment booked successfully.');
       setShowBookingModal(false);

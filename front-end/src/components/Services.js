@@ -1,26 +1,29 @@
+'use client';
+
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
+import { slugify } from '../utils/slug';
 
 const Treatment = () => {
   const treatmentCategories = [
     {
       category: 'Dental Services',
       treatments: [
-        { name: 'General Dentistry', image: process.env.PUBLIC_URL + '/images/General-dentistry.jpeg', description: 'Routine care and preventive treatments for optimal oral health' },
-        { name: 'Root Canal Treatment', image: process.env.PUBLIC_URL + '/images/ROOT-CANEL.jpeg', description: 'Relief from tooth pain and infection' },
-        { name: 'Crown and Bridges', image: process.env.PUBLIC_URL + '/images/crown-bridges.jpeg', description: 'Restore damaged teeth and fill gaps with natural-looking solutions' },
-        { name: 'Dental Implants', image: process.env.PUBLIC_URL + '/images/Dental-implants.jpeg', description: 'Permanent tooth replacement with a stable foundation' },
-        { name: 'Orthodontic Braces', image: process.env.PUBLIC_URL + '/images/Orthodontic.jpeg', description: 'Align teeth and correct bite issues' },
-        { name: 'Aligners', image: process.env.PUBLIC_URL + '/images/Aligners.jpeg', description: 'Discrete and comfortable teeth straightening solution' },
+        { name: 'General Dentistry', image: '/images/General-dentistry.jpeg', description: 'Routine care and preventive treatments for optimal oral health' },
+        { name: 'Root Canal Treatment', image: '/images/ROOT-CANEL.jpeg', description: 'Relief from tooth pain and infection' },
+        { name: 'Crown and Bridges', image: '/images/crown-bridges.jpeg', description: 'Restore damaged teeth and fill gaps with natural-looking solutions' },
+        { name: 'Dental Implants', image: '/images/Dental-implants.jpeg', description: 'Permanent tooth replacement with a stable foundation' },
+        { name: 'Orthodontic Braces', image: '/images/Orthodontic.jpeg', description: 'Align teeth and correct bite issues' },
+        { name: 'Aligners', image: '/images/Aligners.jpeg', description: 'Discrete and comfortable teeth straightening solution' },
       ]
     },
     {
       category: 'Maxillofacial Surgeries',
       treatments: [
-        { name: 'Facial Bone Fractures', image: process.env.PUBLIC_URL + '/images/Facial-Bone.jpeg', description: 'Expert surgical repair of jaw and facial bone injuries' },
-        { name: 'Orthognathic Surgeries', image: process.env.PUBLIC_URL + '/images/orthognathic.png', description: 'Corrective jaw surgery for proper alignment and function' },
-        { name: 'Oral and Facial Cyst & Tumors', image: process.env.PUBLIC_URL + '/images/cyst-tumors.jpeg', description: 'Safe removal of oral cysts and facial tumors' },
+        { name: 'Facial Bone Fractures', image: '/images/Facial-Bone.jpeg', description: 'Expert surgical repair of jaw and facial bone injuries' },
+        { name: 'Orthognathic Surgeries', image: '/images/orthognathic.png', description: 'Corrective jaw surgery for proper alignment and function' },
+        { name: 'Oral and Facial Cyst & Tumors', image: '/images/cyst-tumors.jpeg', description: 'Safe removal of oral cysts and facial tumors' },
       ]
     }
   ];
@@ -63,8 +66,6 @@ const Treatment = () => {
       transition: { duration: 0.6 }
     }
   };
-
-  const slugify = (name) => name.toLowerCase().replace(/\s+/g, '-');
 
   return (
     <section className="py-16 md:py-20 lg:py-24 px-4 bg-accent-50 dark:bg-slate-800">
@@ -146,8 +147,8 @@ const Treatment = () => {
 
                       {/* Read More Button */}
                       <Link
-                        to={`/treatment/${slugify(treatment.name)}`}
-                        state={{ treatment }}
+                        href={`/treatment/${slugify(treatment.name)}`}
+                        onClick={() => sessionStorage.setItem('msm-selected-treatment', JSON.stringify(treatment))}
                         className="mt-5 inline-flex items-center justify-center rounded-full bg-primary-500 px-5 py-3 text-sm font-medium text-white transition hover:bg-primary-600 shadow-md hover:shadow-lg"
                       >
                         Read More

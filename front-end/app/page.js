@@ -1,0 +1,25 @@
+import Hero from '../src/components/Hero';
+import About from '../src/components/About';
+import Treatment from '../src/components/Services';
+import Equipments from '../src/components/Equipments';
+import Doctors from '../src/components/Doctors';
+import Testimonials from '../src/components/Testimonials';
+import AwardsAndCertifications from '../src/components/AwardsAndCertifications';
+import AppointmentForm from '../src/components/AppointmentForm';
+import Contact from '../src/components/Contact';
+
+export default function HomePage() {
+  return (
+    <>
+      <Hero />
+      <About />
+      <Treatment />
+      <Equipments />
+      <Doctors />
+      <Testimonials />
+      <AwardsAndCertifications />
+      <AppointmentForm />
+      <Contact />
+    </>
+  );
+}

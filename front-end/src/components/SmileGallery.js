@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { motion } from 'framer-motion';
 
@@ -6,38 +8,38 @@ const SmileGallery = () => {
     {
       treatment: "Teeth Whitening",
       description: "Improved brightness and smile appearance in one session",
-      beforeImage: process.env.PUBLIC_URL + "/images/Teeth-Whitening.jpeg",
-      afterImage: process.env.PUBLIC_URL + "/images/Costemic-dentistry.jpeg"
+      beforeImage: "/images/Teeth-Whitening.jpeg",
+      afterImage: "/images/Costemic-dentistry.jpeg"
     },
     {
       treatment: "Dental Implants",
       description: "Restored full functionality and natural appearance",
-      beforeImage: process.env.PUBLIC_URL + "/images/Dental-implants.jpeg",
-      afterImage: process.env.PUBLIC_URL + "/images/Dental-Crown.jpeg"
+      beforeImage: "/images/Dental-implants.jpeg",
+      afterImage: "/images/Dental-Crown.jpeg"
     },
     {
       treatment: "Orthodontic Treatment",
       description: "Achieved perfect alignment and confident smile",
-      beforeImage: process.env.PUBLIC_URL + "/images/Orthodontic.jpeg",
-      afterImage: process.env.PUBLIC_URL + "/images/Costemic-dentistry.jpeg"
+      beforeImage: "/images/Orthodontic.jpeg",
+      afterImage: "/images/Costemic-dentistry.jpeg"
     },
     {
       treatment: "Cosmetic Dentistry",
       description: "Enhanced aesthetics with porcelain veneers",
-      beforeImage: process.env.PUBLIC_URL + "/images/Costemic-dentistry.jpeg",
-      afterImage: process.env.PUBLIC_URL + "/images/Dental-Crown.jpeg"
+      beforeImage: "/images/Costemic-dentistry.jpeg",
+      afterImage: "/images/Dental-Crown.jpeg"
     },
     {
       treatment: "Root Canal Treatment",
       description: "Saved natural tooth with advanced endodontic care",
-      beforeImage: process.env.PUBLIC_URL + "/images/ROOT-CANEL.jpeg",
-      afterImage: process.env.PUBLIC_URL + "/images/Dental-implants.jpeg"
+      beforeImage: "/images/ROOT-CANEL.jpeg",
+      afterImage: "/images/Dental-implants.jpeg"
     },
     {
       treatment: "Dental Crowns",
       description: "Restored strength and natural appearance",
-      beforeImage: process.env.PUBLIC_URL + "/images/Dental-Crown.jpeg",
-      afterImage: process.env.PUBLIC_URL + "/images/Orthodontic.jpeg"
+      beforeImage: "/images/Dental-Crown.jpeg",
+      afterImage: "/images/Orthodontic.jpeg"
     }
   ];
 
