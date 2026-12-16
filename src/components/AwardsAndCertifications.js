@@ -85,9 +85,6 @@ const AwardsAndCertifications = () => {
           <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 dark:text-white md:text-4xl">
             Awards & Certifications
           </h2>
-          <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-500 dark:text-slate-300 md:text-base">
-            Recognition for our commitment to quality dental care, patient satisfaction, and clinical excellence.
-          </p>
           <div className="mx-auto mt-4 h-1 w-12 rounded-full bg-blue-600" />
         </div>
 
