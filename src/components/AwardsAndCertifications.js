@@ -1,164 +1,170 @@
 'use client';
 
-import React, { useRef, useState, useEffect } from "react";
-import axios from "axios";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import React, { useEffect, useState } from 'react';
+import axios from 'axios';
+import { Award, ChevronLeft, ChevronRight, Trophy } from 'lucide-react';
+
+const staticAwards = [
+  {
+    id: 4,
+    title: '39th IDA Tamil Nadu State Conference 2026',
+    images: [
+      '/images/award/ida-tn-2026-1.jpg',
+      '/images/award/ida-tn-2026-2.jpg',
+      '/images/award/ida-tn-2026-3.jpg',
+    ],
+  },
+  {
+    id: 1,
+    title: 'Best Dental Clinic 2023',
+    images: ['/images/award/award-image.png', '/images/award/certificate-1.png'],
+  },
+  {
+    id: 2,
+    title: 'Excellence in Implantology',
+    images: ['/images/award/ECA-AWARD.png', '/images/award/certificate-2.png'],
+  },
+  {
+    id: 3,
+    title: 'Top Cosmetic Dentistry',
+    images: ['/images/award/cme-award.png', '/images/award/certificate-3.png'],
+  },
+];
 
 const AwardsAndCertifications = () => {
-  const scrollRef = useRef(null);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(true);
   const [savedAwards, setSavedAwards] = useState([]);
-
-  const staticAwards = [
-    {
-      id: 4,
-      title: "39th IDA Tamil Nadu State Conference 2026",
-      images: [
-        "/images/award/ida-tn-2026-1.jpg",
-        "/images/award/ida-tn-2026-2.jpg",
-        "/images/award/ida-tn-2026-3.jpg",
-      ],
-    },
-    {
-      id: 1,
-      title: "Best Dental Clinic 2023",
-      awardImage: "/images/award/award-image.png",
-      certificateImage: "/images/award/certificate-1.png",
-    },
-    {
-      id: 2,
-      title: "Excellence in Implantology",
-      awardImage: "/images/award/ECA-AWARD.png",
-      certificateImage: "/images/award/certificate-2.png",
-    },
-    {
-      id: 3,
-      title: "Top Cosmetic Dentistry",
-      awardImage: "/images/award/cme-award.png",
-      certificateImage: "/images/award/certificate-3.png",
-    },
-
-  ];
-
-  const certifications = [
-    ...staticAwards,
-    ...savedAwards.map((award) => ({
-      id: award._id,
-      title: award.title,
-      images: [award.image],
-    })),
-  ];
-
-  const checkScroll = () => {
-    const el = scrollRef.current;
-    if (!el) return;
-
-    const { scrollLeft, scrollWidth, clientWidth } = el;
-    setCanScrollLeft(scrollLeft > 0);
-    setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 5);
-  };
+  const [index, setIndex] = useState(0);
+  const [touchStart, setTouchStart] = useState(0);
 
   useEffect(() => {
     axios
-      .get("/api/awards")
+      .get('/api/awards')
       .then((response) => {
         setSavedAwards(Array.isArray(response.data) ? response.data : []);
       })
       .catch(() => setSavedAwards([]));
   }, []);
 
+  const slides = [
+    ...staticAwards,
+    ...savedAwards.map((award) => ({
+      id: award._id,
+      title: award.title,
+      images: [award.image],
+    })),
+  ].flatMap((award) =>
+    award.images.filter(Boolean).map((src) => ({
+      id: `${award.id}-${src}`,
+      src,
+      title: award.title,
+    }))
+  );
+
+  const active = slides[index] || slides[0];
+  const total = slides.length;
+
   useEffect(() => {
-    checkScroll();
-    window.addEventListener("resize", checkScroll);
-    return () => window.removeEventListener("resize", checkScroll);
-  }, [certifications.length]);
+    setIndex((current) => (total === 0 ? 0 : Math.min(current, total - 1)));
+  }, [total]);
 
-  // 🔥 PERFECT SCROLL (ONE FULL SLIDE)
-  const scroll = (dir) => {
-    const el = scrollRef.current;
-    if (!el) return;
-
-    const amount = el.clientWidth;
-
-    el.scrollBy({
-      left: dir === "left" ? -amount : amount,
-      behavior: "smooth",
-    });
-
-    setTimeout(checkScroll, 400);
+  const goTo = (nextIndex) => {
+    if (!total) return;
+    setIndex((nextIndex + total) % total);
   };
 
+  if (!active) return null;
+
   return (
-    <section className="py-20 px-4 bg-blue-50">
-      <div className="max-w-7xl mx-auto">
+    <section className="bg-[#eef3fb] px-4 py-14 dark:bg-slate-900 md:py-20">
+      <div className="mx-auto max-w-xl">
+        <div className="mb-6 text-center">
+          <span className="inline-flex items-center gap-2 rounded-full bg-blue-100 px-4 py-1.5 text-sm font-semibold text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
+            <Trophy className="h-4 w-4" />
+            Achievements
+          </span>
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 dark:text-white md:text-4xl">
+            Awards & Certifications
+          </h2>
+          <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-500 dark:text-slate-300 md:text-base">
+            Recognition for our commitment to quality dental care, patient satisfaction, and clinical excellence.
+          </p>
+          <div className="mx-auto mt-4 h-1 w-12 rounded-full bg-blue-600" />
+        </div>
 
-        {/* TITLE */}
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-10">
-          Awards & Certifications
-        </h2>
-
-        <div className="relative">
-
-          {/* LEFT BUTTON */}
-          <button
-            onClick={() => scroll("left")}
-            disabled={!canScrollLeft}
-            className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-blue-500 text-white p-3 rounded-full disabled:opacity-40"
-          >
-            <ChevronLeft />
-          </button>
-
-          {/* SCROLL CONTAINER */}
+        <div className="rounded-[28px] bg-white p-3 shadow-xl shadow-slate-200/70 dark:bg-slate-800 dark:shadow-none md:p-4">
           <div
-            ref={scrollRef}
-            onScroll={checkScroll}
-            className="flex flex-nowrap overflow-x-auto snap-x snap-mandatory scroll-smooth"
+            className="relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-slate-700"
+            onTouchStart={(event) => setTouchStart(event.touches[0].clientX)}
+            onTouchEnd={(event) => {
+              const distance = event.changedTouches[0].clientX - touchStart;
+              if (distance > 40) goTo(index - 1);
+              if (distance < -40) goTo(index + 1);
+            }}
           >
-            {certifications.map((cert) => (
-              <div
-                key={cert.id}
-                className="flex-shrink-0 w-full snap-start px-2"
+            <img
+              src={active.src}
+              alt={active.title}
+              className={`h-56 w-full sm:h-72 md:h-80 ${
+                active.src.includes('.png') ? 'object-contain' : 'object-cover'
+              }`}
+            />
+            <button
+              type="button"
+              onClick={() => goTo(index - 1)}
+              aria-label="Previous award"
+              className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-slate-700 shadow-md"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => goTo(index + 1)}
+              aria-label="Next award"
+              className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-slate-700 shadow-md"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+            <span className="absolute bottom-3 right-3 rounded-full bg-slate-900/75 px-3 py-1 text-xs font-semibold text-white">
+              {index + 1} / {total}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3 px-2 pb-2 pt-4">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-300">
+              <Award className="h-5 w-5" />
+            </span>
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white">{active.title}</h3>
+          </div>
+
+          <div className="mt-3 flex gap-2 overflow-x-auto px-1 pb-1">
+            {slides.map((slide, slideIndex) => (
+              <button
+                key={slide.id}
+                type="button"
+                onClick={() => goTo(slideIndex)}
+                aria-label={`Show ${slide.title}`}
+                className={`h-16 w-24 shrink-0 overflow-hidden rounded-xl border-2 ${
+                  slideIndex === index ? 'border-blue-600' : 'border-transparent opacity-80'
+                }`}
               >
-                <div className="bg-white rounded-xl shadow-lg overflow-hidden">
-
-                  <div className={cert.images ? "grid grid-cols-1 md:grid-cols-3 gap-3 p-4 bg-gray-100" : "flex flex-col md:flex-row"}>
-                    {(cert.images || [cert.awardImage, cert.certificateImage]).map((src) => (
-                      <div
-                        key={src}
-                        className={cert.images ? "h-56 md:h-80 flex items-center justify-center" : "w-full md:w-1/2 h-64 md:h-96 p-4 md:p-6 bg-gray-100 flex items-center justify-center"}
-                      >
-                        <img
-                          src={src}
-                          alt={cert.title}
-                          className="w-full h-full object-contain"
-                        />
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* TITLE */}
-                  <p className="text-center p-4 font-semibold">
-                    {cert.title}
-                  </p>
-
-                  {/* BLUE UNDERLINE */}
-                  <div className="h-1 bg-blue-500"></div>
-
-                </div>
-              </div>
+                <img src={slide.src} alt="" className="h-full w-full object-cover" />
+              </button>
             ))}
           </div>
 
-          {/* RIGHT BUTTON */}
-          <button
-            onClick={() => scroll("right")}
-            disabled={!canScrollRight}
-            className="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-blue-500 text-white p-3 rounded-full disabled:opacity-40"
-          >
-            <ChevronRight />
-          </button>
-
+          <div className="flex items-center justify-center gap-2 py-3">
+            {slides.map((slide, slideIndex) => (
+              <button
+                key={`${slide.id}-dot`}
+                type="button"
+                onClick={() => goTo(slideIndex)}
+                aria-label={`Award ${slideIndex + 1}`}
+                className={`h-2 rounded-full transition-all ${
+                  slideIndex === index ? 'w-6 bg-blue-600' : 'w-2 bg-slate-300 dark:bg-slate-500'
+                }`}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>
