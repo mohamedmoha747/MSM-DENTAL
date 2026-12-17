@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import { Award, ChevronLeft, ChevronRight, Trophy } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Trophy } from 'lucide-react';
 
 const staticAwards = [
   {
@@ -124,13 +124,6 @@ const AwardsAndCertifications = () => {
             <span className="absolute bottom-3 right-3 rounded-full bg-slate-900/75 px-3 py-1 text-xs font-semibold text-white">
               {index + 1} / {total}
             </span>
-          </div>
-
-          <div className="flex items-center gap-3 px-2 pb-2 pt-4">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-300">
-              <Award className="h-5 w-5" />
-            </span>
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white">{active.title}</h3>
           </div>
 
           <div className="mt-3 flex gap-2 overflow-x-auto px-1 pb-1">
