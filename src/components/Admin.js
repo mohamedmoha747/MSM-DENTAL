@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { motion } from 'framer-motion';
 import AdminAwards from './admin/AdminAwards';
+import AdminMobileDashboard from './admin/AdminMobileDashboard';
 
 const Admin = () => {
   const [appointments, setAppointments] = useState([]);
@@ -20,6 +21,11 @@ const Admin = () => {
   const [authenticated, setAuthenticated] = useState(false);
   const [loading, setLoading] = useState(false);
   const [adminMenu, setAdminMenu] = useState('appointments');
+  const [resultCount, setResultCount] = useState(0);
+  const [mobileDraft, setMobileDraft] = useState({ from: '', to: '', status: 'All' });
+  const [mobileApplied, setMobileApplied] = useState({ from: '', to: '', status: 'All' });
+  const [mobileSort, setMobileSort] = useState('latest');
+  const [openAppointmentId, setOpenAppointmentId] = useState(null);
 
   // Filter states
   const [searchQuery, setSearchQuery] = useState('');
@@ -82,49 +88,58 @@ const Admin = () => {
     }
   };
 
-  const buildQueryParams = (page = 1) => {
+  const buildQueryParams = (page = 1, overrides = {}) => {
     const params = new URLSearchParams();
+    const pageLimit = overrides.limit ?? limit;
+    const search = overrides.searchQuery ?? searchQuery;
+    const status = overrides.statusFilter ?? statusFilter;
+    const branch = overrides.branchFilter ?? branchFilter;
+    const dates = overrides.dateFilter ?? dateFilter;
+    const startDate = overrides.customStartDate ?? customStartDate;
+    const endDate = overrides.customEndDate ?? customEndDate;
+
     params.append('page', page);
-    params.append('limit', limit);
+    params.append('limit', pageLimit);
 
-    if (searchQuery.trim()) {
-      params.append('search', searchQuery);
+    if (search.trim()) {
+      params.append('search', search);
     }
 
-    if (statusFilter !== 'All') {
-      params.append('status', statusFilter);
+    if (status !== 'All') {
+      params.append('status', status);
     }
 
-    if (branchFilter !== 'All') {
-      params.append('branch', branchFilter);
+    if (branch !== 'All') {
+      params.append('branch', branch);
     }
 
-    if (dateFilter === 'today') {
+    if (dates === 'today') {
       const today = new Date().toISOString().split('T')[0];
       params.append('startDate', today);
       params.append('endDate', today);
-    } else if (dateFilter === 'week') {
+    } else if (dates === 'week') {
       const today = new Date();
       const weekStart = new Date(today.setDate(today.getDate() - today.getDay()));
       params.append('startDate', weekStart.toISOString().split('T')[0]);
       params.append('endDate', new Date().toISOString().split('T')[0]);
-    } else if (dateFilter === 'custom') {
-      if (customStartDate) params.append('startDate', customStartDate);
-      if (customEndDate) params.append('endDate', customEndDate);
+    } else if (dates === 'custom') {
+      if (startDate) params.append('startDate', startDate);
+      if (endDate) params.append('endDate', endDate);
     }
 
     return params.toString();
   };
 
-  const fetchAppointments = async (page = 1) => {
+  const fetchAppointments = async (page = 1, overrides = {}) => {
     setLoading(true);
     try {
-      const queryString = buildQueryParams(page);
+      const queryString = buildQueryParams(page, overrides);
       const response = await axios.get(
         `/api/appointments?${queryString}`
       );
-      setAppointments(response.data.appointments);
-      setTotalPages(response.data.pagination.pages);
+      setAppointments(Array.isArray(response.data.appointments) ? response.data.appointments : []);
+      setTotalPages(response.data.pagination?.pages || 1);
+      setResultCount(response.data.pagination?.total || 0);
       setCurrentPage(page);
     } catch (error) {
       console.error('Error fetching appointments:', error);
@@ -230,6 +245,27 @@ const Admin = () => {
     setCustomEndDate('');
     setCurrentPage(1);
     fetchAppointments(1);
+  };
+
+  const runMobileQuery = (next) => {
+    const nextDateFilter = next.from || next.to ? 'custom' : 'all';
+    setMobileApplied(next);
+    setMobileDraft(next);
+    setStatusFilter(next.status);
+    setCustomStartDate(next.from);
+    setCustomEndDate(next.to);
+    setDateFilter(nextDateFilter);
+    setSearchQuery('');
+    setBranchFilter('All');
+    setCurrentPage(1);
+    fetchAppointments(1, {
+      statusFilter: next.status,
+      branchFilter: 'All',
+      searchQuery: '',
+      dateFilter: nextDateFilter,
+      customStartDate: next.from,
+      customEndDate: next.to,
+    });
   };
 
   useEffect(() => {
@@ -423,7 +459,44 @@ const Admin = () => {
   }
 
   return (
-    <div className="min-h-screen pt-24 px-4 bg-white pb-12">
+    <div className="min-h-screen pt-24 bg-white pb-0 md:pb-12">
+      <AdminMobileDashboard
+        stats={stats}
+        adminMenu={adminMenu}
+        setAdminMenu={setAdminMenu}
+        onRefresh={() => {
+          fetchAppointments(currentPage);
+          fetchDashboardStats();
+        }}
+        onBook={() => setShowBookingModal(true)}
+        onExport={exportToCSV}
+        onLogout={() => {
+          setAuthenticated(false);
+          setPassword('');
+          setAppointments([]);
+        }}
+        appointments={appointments}
+        loading={loading}
+        resultCount={resultCount}
+        draft={mobileDraft}
+        setDraft={setMobileDraft}
+        applied={mobileApplied}
+        onApply={() => runMobileQuery(mobileDraft)}
+        onReset={() => runMobileQuery({ from: '', to: '', status: 'All' })}
+        onRemoveStatus={() => runMobileQuery({ ...mobileApplied, status: 'All' })}
+        onRemoveDates={() => runMobileQuery({ ...mobileApplied, from: '', to: '' })}
+        sortOrder={mobileSort}
+        setSortOrder={setMobileSort}
+        openId={openAppointmentId}
+        setOpenId={setOpenAppointmentId}
+        onStatus={updateStatus}
+        onDelete={deleteAppointment}
+        onNotes={openNotesModal}
+        currentPage={currentPage}
+        totalPages={totalPages}
+        onPage={(page) => fetchAppointments(page)}
+      />
+      <div className="hidden px-4 md:block">
       <div className="container mx-auto max-w-7xl">
         {/* Header */}
         <motion.div
@@ -672,131 +745,6 @@ const Admin = () => {
           </div>
         </motion.div>
 
-        {/* Booking Modal */}
-        {showBookingModal && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
-          >
-            <motion.div
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              className="w-full max-w-2xl rounded-3xl bg-white p-6 shadow-2xl overflow-auto max-h-[90vh]"
-            >
-              <div className="flex items-center justify-between mb-6 gap-3">
-                <div>
-                  <h3 className="text-2xl font-semibold text-slate-900">Book Appointment</h3>
-                  <p className="text-sm text-slate-500">Create a manual appointment for patients.</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowBookingModal(false);
-                    handleResetBookingForm();
-                  }}
-                  className="rounded-full border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-100 transition"
-                >
-                  Close
-                </button>
-              </div>
-
-              {bookingMessage && (
-                <div className={`rounded-2xl p-4 mb-4 ${bookingMessageType === 'error' ? 'bg-rose-100 text-rose-700 border border-rose-200' : 'bg-emerald-100 text-emerald-700 border border-emerald-200'}`}>
-                  {bookingMessage}
-                </div>
-              )}
-
-              <form onSubmit={handleBookingSubmit} className="grid gap-4 md:grid-cols-2">
-                <input
-                  type="text"
-                  placeholder="Patient Name"
-                  value={bookingFormData.name}
-                  onChange={(e) => setBookingFormData({ ...bookingFormData, name: e.target.value })}
-                  className="w-full rounded-2xl border border-gray-300 px-4 py-3 focus:border-blue-500 focus:ring-blue-100 focus:ring-2 outline-none"
-                  required
-                />
-                <input
-                  type="tel"
-                  placeholder="Phone Number"
-                  value={bookingFormData.phone}
-                  onChange={(e) => setBookingFormData({ ...bookingFormData, phone: e.target.value })}
-                  className="w-full rounded-2xl border border-gray-300 px-4 py-3 focus:border-blue-500 focus:ring-blue-100 focus:ring-2 outline-none"
-                  required
-                />
-                <input
-                  type="email"
-                  placeholder="Email"
-                  value={bookingFormData.email}
-                  onChange={(e) => setBookingFormData({ ...bookingFormData, email: e.target.value })}
-                  className="w-full rounded-2xl border border-gray-300 px-4 py-3 focus:border-blue-500 focus:ring-blue-100 focus:ring-2 outline-none"
-                  required
-                />
-                <select
-                  value={bookingFormData.doctor}
-                  onChange={(e) => setBookingFormData({ ...bookingFormData, doctor: e.target.value, time: '' })}
-                  className="w-full rounded-2xl border border-gray-300 px-4 py-3 focus:border-blue-500 focus:ring-blue-100 focus:ring-2 outline-none"
-                  required
-                >
-                  <option value="sameer">sameer</option>
-                  <option value="fahmitha">fahmitha</option>
-                </select>
-                <select
-                  value={bookingFormData.branch}
-                  onChange={(e) => setBookingFormData({ ...bookingFormData, branch: e.target.value, time: '' })}
-                  className="w-full rounded-2xl border border-gray-300 px-4 py-3 focus:border-blue-500 focus:ring-blue-100 focus:ring-2 outline-none"
-                  required
-                >
-                  <option value="Adirampattinam">Adirampattinam</option>
-                  <option value="Pattukkottai">Pattukkottai</option>
-                </select>
-                <input
-                  type="date"
-                  value={bookingFormData.date}
-                  onChange={(e) => setBookingFormData({ ...bookingFormData, date: e.target.value, time: '' })}
-                  className="w-full rounded-2xl border border-gray-300 px-4 py-3 focus:border-blue-500 focus:ring-blue-100 focus:ring-2 outline-none"
-                  required
-                />
-                <div className="w-full">
-                  <select
-                    value={bookingFormData.time}
-                    onChange={(e) => setBookingFormData({ ...bookingFormData, time: e.target.value })}
-                    className="w-full rounded-2xl border border-gray-300 px-4 py-3 focus:border-blue-500 focus:ring-blue-100 focus:ring-2 outline-none"
-                    required
-                  >
-                    <option value="" disabled>
-                      {bookingSlotsLoading ? 'Loading slots...' : 'Select available slot'}
-                    </option>
-                    {!bookingSlotsLoading && bookingAvailableSlots.length === 0 && (
-                      <option value="" disabled>
-                        {bookingSlotsError || 'No available slots for selected doctor, branch, and date'}
-                      </option>
-                    )}
-                    {bookingAvailableSlots.map((slot) => (
-                      <option key={slot} value={slot}>
-                        {slot}
-                      </option>
-                    ))}
-                  </select>
-                  {bookingSlotsError && <p className="text-sm text-red-600 mt-2">{bookingSlotsError}</p>}
-                </div>
-                <textarea
-                  placeholder="Notes (optional)"
-                  value={bookingFormData.notes}
-                  onChange={(e) => setBookingFormData({ ...bookingFormData, notes: e.target.value })}
-                  className="w-full md:col-span-2 rounded-2xl border border-gray-300 px-4 py-3 focus:border-blue-500 focus:ring-blue-100 focus:ring-2 outline-none"
-                />
-                <button
-                  type="submit"
-                  className="md:col-span-2 rounded-2xl bg-blue-600 text-white px-6 py-3 font-semibold hover:bg-blue-700 transition"
-                >
-                  Book Appointment
-                </button>
-              </form>
-            </motion.div>
-          </motion.div>
-        )}
-
         {/* Content Area */}
         {loading ? (
           <motion.div
@@ -976,6 +924,131 @@ const Admin = () => {
         )}
         </div>
       </div>
+      </div>
+
+        {showBookingModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+          >
+            <motion.div
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              className="w-full max-w-2xl rounded-3xl bg-white p-6 shadow-2xl overflow-auto max-h-[90vh]"
+            >
+              <div className="flex items-center justify-between mb-6 gap-3">
+                <div>
+                  <h3 className="text-2xl font-semibold text-slate-900">Book Appointment</h3>
+                  <p className="text-sm text-slate-500">Create a manual appointment for patients.</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowBookingModal(false);
+                    handleResetBookingForm();
+                  }}
+                  className="rounded-full border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-100 transition"
+                >
+                  Close
+                </button>
+              </div>
+
+              {bookingMessage && (
+                <div className={`rounded-2xl p-4 mb-4 ${bookingMessageType === 'error' ? 'bg-rose-100 text-rose-700 border border-rose-200' : 'bg-emerald-100 text-emerald-700 border border-emerald-200'}`}>
+                  {bookingMessage}
+                </div>
+              )}
+
+              <form onSubmit={handleBookingSubmit} className="grid gap-4 md:grid-cols-2">
+                <input
+                  type="text"
+                  placeholder="Patient Name"
+                  value={bookingFormData.name}
+                  onChange={(e) => setBookingFormData({ ...bookingFormData, name: e.target.value })}
+                  className="w-full rounded-2xl border border-gray-300 px-4 py-3 focus:border-blue-500 focus:ring-blue-100 focus:ring-2 outline-none"
+                  required
+                />
+                <input
+                  type="tel"
+                  placeholder="Phone Number"
+                  value={bookingFormData.phone}
+                  onChange={(e) => setBookingFormData({ ...bookingFormData, phone: e.target.value })}
+                  className="w-full rounded-2xl border border-gray-300 px-4 py-3 focus:border-blue-500 focus:ring-blue-100 focus:ring-2 outline-none"
+                  required
+                />
+                <input
+                  type="email"
+                  placeholder="Email"
+                  value={bookingFormData.email}
+                  onChange={(e) => setBookingFormData({ ...bookingFormData, email: e.target.value })}
+                  className="w-full rounded-2xl border border-gray-300 px-4 py-3 focus:border-blue-500 focus:ring-blue-100 focus:ring-2 outline-none"
+                  required
+                />
+                <select
+                  value={bookingFormData.doctor}
+                  onChange={(e) => setBookingFormData({ ...bookingFormData, doctor: e.target.value, time: '' })}
+                  className="w-full rounded-2xl border border-gray-300 px-4 py-3 focus:border-blue-500 focus:ring-blue-100 focus:ring-2 outline-none"
+                  required
+                >
+                  <option value="sameer">sameer</option>
+                  <option value="fahmitha">fahmitha</option>
+                </select>
+                <select
+                  value={bookingFormData.branch}
+                  onChange={(e) => setBookingFormData({ ...bookingFormData, branch: e.target.value, time: '' })}
+                  className="w-full rounded-2xl border border-gray-300 px-4 py-3 focus:border-blue-500 focus:ring-blue-100 focus:ring-2 outline-none"
+                  required
+                >
+                  <option value="Adirampattinam">Adirampattinam</option>
+                  <option value="Pattukkottai">Pattukkottai</option>
+                </select>
+                <input
+                  type="date"
+                  value={bookingFormData.date}
+                  onChange={(e) => setBookingFormData({ ...bookingFormData, date: e.target.value, time: '' })}
+                  className="w-full rounded-2xl border border-gray-300 px-4 py-3 focus:border-blue-500 focus:ring-blue-100 focus:ring-2 outline-none"
+                  required
+                />
+                <div className="w-full">
+                  <select
+                    value={bookingFormData.time}
+                    onChange={(e) => setBookingFormData({ ...bookingFormData, time: e.target.value })}
+                    className="w-full rounded-2xl border border-gray-300 px-4 py-3 focus:border-blue-500 focus:ring-blue-100 focus:ring-2 outline-none"
+                    required
+                  >
+                    <option value="" disabled>
+                      {bookingSlotsLoading ? 'Loading slots...' : 'Select available slot'}
+                    </option>
+                    {!bookingSlotsLoading && bookingAvailableSlots.length === 0 && (
+                      <option value="" disabled>
+                        {bookingSlotsError || 'No available slots for selected doctor, branch, and date'}
+                      </option>
+                    )}
+                    {bookingAvailableSlots.map((slot) => (
+                      <option key={slot} value={slot}>
+                        {slot}
+                      </option>
+                    ))}
+                  </select>
+                  {bookingSlotsError && <p className="text-sm text-red-600 mt-2">{bookingSlotsError}</p>}
+                </div>
+                <textarea
+                  placeholder="Notes (optional)"
+                  value={bookingFormData.notes}
+                  onChange={(e) => setBookingFormData({ ...bookingFormData, notes: e.target.value })}
+                  className="w-full md:col-span-2 rounded-2xl border border-gray-300 px-4 py-3 focus:border-blue-500 focus:ring-blue-100 focus:ring-2 outline-none"
+                />
+                <button
+                  type="submit"
+                  className="md:col-span-2 rounded-2xl bg-blue-600 text-white px-6 py-3 font-semibold hover:bg-blue-700 transition"
+                >
+                  Book Appointment
+                </button>
+              </form>
+            </motion.div>
+          </motion.div>
+        )}
 
       {/* Notes Modal */}
       {showNotesModal && (

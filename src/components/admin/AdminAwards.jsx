@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
+import { Pencil, Trash2 } from 'lucide-react';
 
 const compressImage = (file) =>
   new Promise((resolve, reject) => {
@@ -25,7 +26,7 @@ const compressImage = (file) =>
     reader.readAsDataURL(file);
   });
 
-const AdminAwards = () => {
+const AdminAwards = ({ compact = false }) => {
   const [awards, setAwards] = useState([]);
   const [title, setTitle] = useState('');
   const [file, setFile] = useState(null);
@@ -34,6 +35,10 @@ const AdminAwards = () => {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
   const [messageType, setMessageType] = useState('success');
+  const [editingId, setEditingId] = useState(null);
+  const [editTitle, setEditTitle] = useState('');
+  const [editFile, setEditFile] = useState(null);
+  const [editPreview, setEditPreview] = useState('');
 
   const fetchAwards = async () => {
     setLoading(true);
@@ -86,6 +91,42 @@ const AdminAwards = () => {
     }
   };
 
+  const startEdit = (award) => {
+    setEditingId(award._id);
+    setEditTitle(award.title);
+    setEditFile(null);
+    setEditPreview('');
+    setMessage('');
+  };
+
+  const saveEdit = async (event) => {
+    event.preventDefault();
+    if (!editTitle.trim()) {
+      setMessageType('error');
+      setMessage('Enter an award title.');
+      return;
+    }
+
+    setSaving(true);
+    setMessage('');
+    try {
+      const payload = { title: editTitle.trim() };
+      if (editFile) payload.image = await compressImage(editFile);
+      const response = await axios.put(`/api/awards/${editingId}`, payload);
+      setAwards((current) => current.map((award) => (award._id === editingId ? response.data : award)));
+      setEditingId(null);
+      setEditFile(null);
+      setEditPreview('');
+      setMessageType('success');
+      setMessage('Award updated.');
+    } catch (error) {
+      setMessageType('error');
+      setMessage(error.response?.data?.message || error.message || 'Could not update the award.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const removeAward = async (id) => {
     if (!window.confirm('Delete this award from the website?')) return;
     try {
@@ -96,6 +137,126 @@ const AdminAwards = () => {
       setMessage(error.response?.data?.message || 'Could not delete the award.');
     }
   };
+
+  if (compact) {
+    return (
+      <div className="space-y-4">
+        <form onSubmit={addAward} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <p className="mb-3 text-base font-bold dark:text-white">Add Award</p>
+          <label className="block text-xs font-semibold text-slate-500 dark:text-slate-300">
+            Award Title
+            <input
+              value={title}
+              onChange={(event) => setTitle(event.target.value)}
+              maxLength={120}
+              placeholder="Award title"
+              className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-sm text-slate-900 outline-none focus:border-[#2f6bff] dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+            />
+          </label>
+          <label className="mt-3 block text-xs font-semibold text-slate-500 dark:text-slate-300">
+            Award Image
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={onFileChange}
+              className="mt-1 block w-full max-w-full text-sm"
+            />
+          </label>
+          {preview && (
+            <img src={preview} alt="Selected award" className="mt-3 h-28 w-full rounded-xl bg-slate-100 object-contain" />
+          )}
+          {message && (
+            <p className={`mt-3 text-sm font-semibold ${messageType === 'error' ? 'text-red-600' : 'text-green-600'}`}>
+              {message}
+            </p>
+          )}
+          <button
+            type="submit"
+            disabled={saving}
+            className="mt-3 w-full rounded-xl bg-[#2f6bff] px-4 py-3 text-sm font-semibold text-white disabled:opacity-60"
+          >
+            {saving && !editingId ? 'Saving...' : 'Add Award'}
+          </button>
+        </form>
+
+        <div className="space-y-3">
+          <p className="text-base font-bold dark:text-white">Award List</p>
+          {loading && <p className="text-sm text-slate-500">Loading awards...</p>}
+          {!loading && awards.length === 0 && (
+            <p className="rounded-2xl border border-slate-200 bg-white px-4 py-6 text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900">
+              No awards added yet. The website still shows the existing award photos.
+            </p>
+          )}
+          {awards.map((award) => (
+            <div key={award._id} className="rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
+              {editingId === award._id ? (
+                <form onSubmit={saveEdit} className="space-y-3">
+                  <input
+                    value={editTitle}
+                    onChange={(event) => setEditTitle(event.target.value)}
+                    maxLength={120}
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-[#2f6bff] dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  />
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    onChange={(event) => {
+                      const nextFile = event.target.files?.[0] || null;
+                      setEditFile(nextFile);
+                      setEditPreview(nextFile ? URL.createObjectURL(nextFile) : '');
+                    }}
+                    className="block w-full max-w-full text-sm"
+                  />
+                  <img
+                    src={editPreview || award.image}
+                    alt={editTitle || award.title}
+                    className="h-28 w-full rounded-xl bg-slate-100 object-contain"
+                  />
+                  <div className="grid grid-cols-2 gap-2">
+                    <button type="submit" disabled={saving} className="rounded-xl bg-[#2f6bff] px-3 py-2 text-xs font-semibold text-white disabled:opacity-60">
+                      {saving ? 'Saving...' : 'Save'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setEditingId(null)}
+                      className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold dark:border-slate-700"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </form>
+              ) : (
+                <div className="flex items-center gap-3">
+                  <img src={award.image} alt={award.title} className="h-16 w-16 shrink-0 rounded-xl bg-slate-100 object-contain" />
+                  <div className="min-w-0 flex-1">
+                    <p className="break-words text-sm font-semibold dark:text-white">{award.title}</p>
+                    <div className="mt-2 flex gap-2">
+                      <button
+                        type="button"
+                        onClick={() => startEdit(award)}
+                        className="inline-flex items-center gap-1 rounded-lg bg-blue-50 px-2.5 py-1.5 text-xs font-semibold text-blue-700"
+                      >
+                        <Pencil className="h-3.5 w-3.5" />
+                        Edit
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => removeAward(award._id)}
+                        className="inline-flex items-center gap-1 rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                        Delete
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">

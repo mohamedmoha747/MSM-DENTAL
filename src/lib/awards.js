@@ -28,6 +28,35 @@ export async function createAward(body) {
   };
 }
 
+export async function updateAward(id, body) {
+  await connectDB();
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return { status: 404, body: { message: 'Award not found' } };
+  }
+
+  const award = await Award.findById(id);
+  if (!award) return { status: 404, body: { message: 'Award not found' } };
+
+  const title = String(body?.title ?? award.title).trim();
+  const image = body?.image ? String(body.image) : award.image;
+
+  if (!title || title.length > 120) {
+    return { status: 400, body: { message: 'Enter an award title (120 characters or less).' } };
+  }
+  if (!imagePattern.test(image) || image.length > 1500000) {
+    return { status: 400, body: { message: 'Choose a JPG, PNG, or WEBP image under 1.5 MB.' } };
+  }
+
+  award.title = title;
+  award.image = image;
+  await award.save();
+
+  return {
+    status: 200,
+    body: { _id: award._id, title: award.title, image: award.image, createdAt: award.createdAt },
+  };
+}
+
 export async function deleteAward(id) {
   await connectDB();
   if (!mongoose.Types.ObjectId.isValid(id)) {
