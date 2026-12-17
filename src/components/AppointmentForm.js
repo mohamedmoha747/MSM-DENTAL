@@ -321,6 +321,14 @@ const AppointmentForm = () => {
 
   const allScheduleSlots = availableSlots.length > 0 ? availableSlots : getAllScheduleSlots();
 
+  const labelClass = 'mb-1.5 block text-base font-semibold text-gray-700 dark:text-gray-300 md:mb-2';
+  const fieldClass = (hasError) =>
+    `h-[52px] w-full rounded-xl border px-3 py-0 text-base transition-colors focus:outline-none dark:bg-slate-700 dark:text-white md:h-auto md:rounded-lg md:border-2 md:p-3 ${
+      hasError
+        ? 'border-red-500 dark:border-red-500'
+        : 'border-slate-200 focus:border-primary-500 dark:border-slate-600 dark:focus:border-primary-400 md:border-gray-300 md:dark:border-slate-600'
+    }`;
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -341,13 +349,13 @@ const AppointmentForm = () => {
   };
 
   return (
-    <section id="appointment" className="scroll-mt-24 py-16 md:py-20 lg:py-24 px-4 bg-accent-100 dark:bg-slate-900">
+    <section id="appointment" className="scroll-mt-24 bg-accent-100 px-4 py-10 dark:bg-slate-900 md:py-20 lg:py-24">
       <div className="container mx-auto max-w-2xl">
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="text-center mb-10 md:mb-12"
+          className="mb-6 text-center md:mb-12"
         >
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-primary-500 to-primary-600 dark:from-blue-400 dark:to-blue-300 bg-clip-text text-transparent">
             Book Appointment
@@ -361,10 +369,10 @@ const AppointmentForm = () => {
           whileInView="visible"
           viewport={{ once: true }}
           onSubmit={handleSubmit}
-          className="bg-white dark:bg-slate-800 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 p-6 space-y-4 md:space-y-6"
+          className="space-y-3.5 rounded-xl bg-white p-5 shadow-[0_8px_28px_rgba(15,23,42,0.08)] transition-all duration-300 hover:shadow-lg dark:bg-slate-800 md:space-y-6 md:p-6 md:shadow-md"
         >
           <motion.div variants={itemVariants}>
-            <label className="block text-gray-700 dark:text-gray-300 font-semibold mb-2 text-sm md:text-base">
+            <label className={labelClass}>
               Name <span className="text-red-500">*</span>
             </label>
             <input
@@ -372,11 +380,7 @@ const AppointmentForm = () => {
               name="name"
               value={formData.name}
               onChange={handleChange}
-              className={`w-full p-3 border-2 rounded-lg focus:outline-none transition-colors text-sm md:text-base dark:bg-slate-700 dark:text-white ${
-                validationErrors.name
-                  ? 'border-red-500 dark:border-red-500'
-                  : 'border-gray-300 dark:border-slate-600 focus:border-primary-500 dark:focus:border-primary-400'
-              }`}
+              className={fieldClass(validationErrors.name)}
               required
             />
             {validationErrors.name && (
@@ -385,7 +389,7 @@ const AppointmentForm = () => {
           </motion.div>
 
           <motion.div variants={itemVariants}>
-            <label className="block text-gray-700 dark:text-gray-300 font-semibold mb-2 text-sm md:text-base">
+            <label className={labelClass}>
               Appointment Date <span className="text-red-500">*</span>
             </label>
             <input
@@ -393,11 +397,7 @@ const AppointmentForm = () => {
               name="date"
               value={formData.date}
               onChange={handleChange}
-              className={`w-full p-3 border-2 rounded-lg focus:outline-none transition-colors text-sm md:text-base dark:bg-slate-700 dark:text-white ${
-                validationErrors.date
-                  ? 'border-red-500 dark:border-red-500'
-                  : 'border-gray-300 dark:border-slate-600 focus:border-primary-500 dark:focus:border-primary-400'
-              }`}
+              className={fieldClass(validationErrors.date)}
               required
             />
             {validationErrors.date && (
@@ -406,7 +406,7 @@ const AppointmentForm = () => {
           </motion.div>
 
           <motion.div variants={itemVariants}>
-            <label className="block text-gray-700 dark:text-gray-300 font-semibold mb-2 text-sm md:text-base">
+            <label className={labelClass}>
               Email <span className="text-red-500">*</span>
             </label>
             <input
@@ -414,11 +414,7 @@ const AppointmentForm = () => {
               name="email"
               value={formData.email}
               onChange={handleChange}
-              className={`w-full p-3 border-2 rounded-lg focus:outline-none transition-colors text-sm md:text-base dark:bg-slate-700 dark:text-white ${
-                validationErrors.email
-                  ? 'border-red-500 dark:border-red-500'
-                  : 'border-gray-300 dark:border-slate-600 focus:border-primary-500 dark:focus:border-primary-400'
-              }`}
+              className={fieldClass(validationErrors.email)}
               required
             />
             {validationErrors.email && (
@@ -427,14 +423,14 @@ const AppointmentForm = () => {
           </motion.div>
 
           <motion.div variants={itemVariants}>
-            <label className="block text-gray-700 dark:text-gray-300 font-semibold mb-2 text-sm md:text-base">
+            <label className={labelClass}>
               Select Doctor <span className="text-red-500">*</span>
             </label>
             <select
               name="doctor"
               value={formData.doctor}
               onChange={handleChange}
-              className="w-full p-3 border-2 border-gray-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-lg focus:outline-none focus:border-primary-500 dark:focus:border-primary-400 transition-colors text-sm md:text-base"
+              className={fieldClass(false)}
             >
               <option value="sameer">Dr. Sameer</option>
               <option value="fahmitha">Dr. Fahmitha</option>
@@ -447,7 +443,7 @@ const AppointmentForm = () => {
           </motion.div>
 
           <motion.div variants={itemVariants}>
-            <label className="block text-gray-700 dark:text-gray-300 font-semibold mb-2 text-sm md:text-base">
+            <label className={labelClass}>
               Phone <span className="text-red-500">*</span>
             </label>
             <input
@@ -455,11 +451,7 @@ const AppointmentForm = () => {
               name="phone"
               value={formData.phone}
               onChange={handleChange}
-              className={`w-full p-3 border-2 rounded-lg focus:outline-none transition-colors text-sm md:text-base dark:bg-slate-700 dark:text-white ${
-                validationErrors.phone
-                  ? 'border-red-500 dark:border-red-500'
-                  : 'border-gray-300 dark:border-slate-600 focus:border-primary-500 dark:focus:border-primary-400'
-              }`}
+              className={fieldClass(validationErrors.phone)}
               required
             />
             {validationErrors.phone && (
@@ -468,7 +460,7 @@ const AppointmentForm = () => {
           </motion.div>
 
           <motion.div variants={itemVariants}>
-            <label className="block text-gray-700 dark:text-gray-300 font-semibold mb-2 text-sm md:text-base">
+            <label className={labelClass}>
               Select Branch <span className="text-red-500">*</span>
             </label>
             {getAvailableBranches().length === 0 && formData.date ? (
@@ -480,11 +472,7 @@ const AppointmentForm = () => {
                 name="branch"
                 value={formData.branch}
                 onChange={handleChange}
-                className={`w-full p-3 border-2 rounded-lg focus:outline-none transition-colors text-sm md:text-base dark:bg-slate-700 dark:text-white ${
-                  validationErrors.branch
-                    ? 'border-red-500 dark:border-red-500'
-                    : 'border-gray-300 dark:border-slate-600 focus:border-primary-500 dark:focus:border-primary-400'
-                }`}
+                className={fieldClass(validationErrors.branch)}
               >
                 <option value="">Select Branch</option>
                 {getAvailableBranches().map((branch) => (
@@ -500,18 +488,14 @@ const AppointmentForm = () => {
           </motion.div>
 
           <motion.div variants={itemVariants}>
-            <label className="block text-gray-700 dark:text-gray-300 font-semibold mb-2 text-sm md:text-base">
+            <label className={labelClass}>
               Appointment Time <span className="text-red-500">*</span>
             </label>
             <select
               name="time"
               value={formData.time}
               onChange={handleChange}
-              className={`w-full p-3 border-2 rounded-lg focus:outline-none transition-colors text-sm md:text-base dark:bg-slate-700 dark:text-white ${
-                validationErrors.time
-                  ? 'border-red-500 dark:border-red-500'
-                  : 'border-gray-300 dark:border-slate-600 focus:border-primary-500 dark:focus:border-primary-400'
-              }`}
+              className={fieldClass(validationErrors.time)}
               required
             >
               <option value="">Select Time</option>
@@ -539,7 +523,7 @@ const AppointmentForm = () => {
           </motion.div>
 
           <motion.div variants={itemVariants}>
-            <label className="block text-gray-700 dark:text-gray-300 font-semibold mb-2 text-sm md:text-base">
+            <label className={labelClass}>
               Message <span className="text-red-500">*</span>
             </label>
             <textarea
@@ -548,10 +532,10 @@ const AppointmentForm = () => {
               value={formData.message}
               onChange={handleChange}
               rows="4"
-              className={`w-full p-3 border-2 rounded-lg focus:outline-none transition-colors resize-none text-sm md:text-base dark:bg-slate-700 dark:text-white ${
+              className={`h-[104px] w-full resize-none rounded-xl border p-3 text-base transition-colors focus:outline-none dark:bg-slate-700 dark:text-white md:h-auto md:rounded-lg md:border-2 md:text-base ${
                 validationErrors.message
                   ? 'border-red-500 dark:border-red-500'
-                  : 'border-gray-300 dark:border-slate-600 focus:border-primary-500 dark:focus:border-primary-400'
+                  : 'border-slate-200 focus:border-primary-500 dark:border-slate-600 dark:focus:border-primary-400 md:border-gray-300 md:dark:border-slate-600'
               }`}
               required
             ></textarea>
@@ -566,7 +550,7 @@ const AppointmentForm = () => {
             whileHover={{ scale: loading ? 1 : 1.02 }}
             whileTap={{ scale: loading ? 1 : 0.98 }}
             disabled={loading}
-            className="w-full bg-primary-500 hover:bg-primary-600 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-primary-500/50 hover:scale-105 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 text-sm md:text-base flex items-center justify-center gap-2"
+            className="flex h-[54px] w-full items-center justify-center gap-2 rounded-xl bg-primary-500 px-6 py-0 text-base font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-primary-600 hover:shadow-lg hover:shadow-primary-500/50 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 md:h-auto md:rounded-lg md:py-3"
           >
             {loading ? (
               <>
