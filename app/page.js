@@ -2,6 +2,7 @@ import Hero from '../src/components/Hero';
 import About from '../src/components/About';
 import Treatment from '../src/components/Services';
 import Equipments from '../src/components/Equipments';
+import DigitalDentistry from '../src/components/DigitalDentistry';
 import Doctors from '../src/components/Doctors';
 import Testimonials from '../src/components/Testimonials';
 import AwardsAndCertifications from '../src/components/AwardsAndCertifications';
@@ -17,6 +18,7 @@ export default function HomePage() {
       <About />
       <Treatment />
       <Equipments />
+      <DigitalDentistry />
       <Doctors />
       <Testimonials />
       <AwardsAndCertifications />
