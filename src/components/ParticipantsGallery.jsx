@@ -47,7 +47,7 @@ const ParticipantsGallery = ({ slides = [] }) => {
           {active ? (
             <>
               <div
-                className="relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-slate-700"
+                className="relative aspect-[4/3] w-full max-h-[400px] overflow-hidden rounded-2xl bg-slate-100 dark:bg-slate-700 sm:aspect-auto sm:h-72 sm:max-h-none md:h-80 lg:h-[28rem]"
                 onTouchStart={(event) => setTouchStart(event.touches[0].clientX)}
                 onTouchEnd={(event) => {
                   const distance = event.changedTouches[0].clientX - touchStart;
@@ -60,7 +60,7 @@ const ParticipantsGallery = ({ slides = [] }) => {
                   src={active.src}
                   alt={active.title || 'Participant'}
                   onLoad={() => setImageReady(true)}
-                  className={`block h-auto max-h-[75vh] w-full object-contain transition-opacity duration-300 sm:h-72 sm:max-h-none md:h-80 lg:h-[28rem] ${
+                  className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 ${
                     imageReady ? 'opacity-100' : 'opacity-0'
                   }`}
                 />
@@ -116,7 +116,7 @@ const ParticipantsGallery = ({ slides = [] }) => {
               </div>
             </>
           ) : (
-            <div className="flex h-56 items-center justify-center rounded-2xl bg-slate-100 px-6 text-center text-sm font-medium text-slate-500 dark:bg-slate-700 dark:text-slate-300 sm:h-72 md:h-80 lg:h-[28rem]">
+            <div className="flex aspect-[4/3] w-full max-h-[400px] items-center justify-center rounded-2xl bg-slate-100 px-6 text-center text-sm font-medium text-slate-500 dark:bg-slate-700 dark:text-slate-300 sm:aspect-auto sm:h-72 sm:max-h-none md:h-80 lg:h-[28rem]">
               Participant photos will appear here.
             </div>
           )}

@@ -90,7 +90,7 @@ const AwardsAndCertifications = () => {
 
         <div className="rounded-[28px] bg-white p-3 shadow-xl shadow-slate-200/70 dark:bg-slate-800 dark:shadow-none md:p-4">
           <div
-            className="relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-slate-700"
+            className="relative aspect-[4/3] w-full max-h-[400px] overflow-hidden rounded-2xl bg-slate-100 dark:bg-slate-700 sm:aspect-auto sm:h-72 sm:max-h-none md:h-80"
             onTouchStart={(event) => setTouchStart(event.touches[0].clientX)}
             onTouchEnd={(event) => {
               const distance = event.changedTouches[0].clientX - touchStart;
@@ -101,9 +101,7 @@ const AwardsAndCertifications = () => {
             <img
               src={active.src}
               alt={active.title}
-              className={`h-56 w-full sm:h-72 md:h-80 ${
-                active.src.includes('.png') ? 'object-contain' : 'object-cover'
-              }`}
+              className="absolute inset-0 h-full w-full object-contain"
             />
             <button
               type="button"
@@ -137,7 +135,7 @@ const AwardsAndCertifications = () => {
                   slideIndex === index ? 'border-blue-600' : 'border-transparent opacity-80'
                 }`}
               >
-                <img src={slide.src} alt="" className="h-full w-full object-cover" />
+                <img src={slide.src} alt="" className="h-full w-full bg-slate-100 object-contain dark:bg-slate-700" />
               </button>
             ))}
           </div>
