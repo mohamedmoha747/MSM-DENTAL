@@ -60,7 +60,7 @@ const ParticipantsGallery = ({ slides = [] }) => {
                   src={active.src}
                   alt={active.title || 'Participant'}
                   onLoad={() => setImageReady(true)}
-                  className={`h-56 w-full object-contain transition-opacity duration-300 sm:h-72 md:h-80 lg:h-[28rem] ${
+                  className={`block h-auto max-h-[75vh] w-full object-contain transition-opacity duration-300 sm:h-72 sm:max-h-none md:h-80 lg:h-[28rem] ${
                     imageReady ? 'opacity-100' : 'opacity-0'
                   }`}
                 />

@@ -6,6 +6,7 @@ import Doctors from '../src/components/Doctors';
 import Testimonials from '../src/components/Testimonials';
 import AwardsAndCertifications from '../src/components/AwardsAndCertifications';
 import OurParticipants from '../src/components/OurParticipants';
+import SocialActivities from '../src/components/SocialActivities';
 import AppointmentForm from '../src/components/AppointmentForm';
 import Contact from '../src/components/Contact';
 
@@ -20,6 +21,7 @@ export default function HomePage() {
       <Testimonials />
       <AwardsAndCertifications />
       <OurParticipants />
+      <SocialActivities />
       <AppointmentForm />
       <Contact />
     </>
