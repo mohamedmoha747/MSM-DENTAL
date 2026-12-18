@@ -75,7 +75,7 @@ const AwardsAndCertifications = () => {
   if (!active) return null;
 
   return (
-    <section className="bg-[#eef3fb] px-4 py-14 dark:bg-slate-900 md:py-20">
+    <section id="awards" className="scroll-mt-24 bg-[#eef3fb] px-4 py-14 dark:bg-slate-900 md:py-20">
       <div className="mx-auto max-w-xl">
         <div className="mb-6 text-center">
           <span className="inline-flex items-center gap-2 rounded-full bg-blue-100 px-4 py-1.5 text-sm font-semibold text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">

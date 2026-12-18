@@ -16,10 +16,21 @@ const Navbar = () => {
     { name: 'About', path: '/about' },
     { name: 'Our Treatments', path: '/our-treatments' },
     { name: 'Doctors', path: '/doctors' },
+    { name: 'Our Awards', path: '/#awards' },
     { name: 'Contact', path: '/contact' },
   ];
 
   const isActive = (path) => pathname === path;
+
+  const handleNavClick = (event, path) => {
+    setIsOpen(false);
+    if (!path.startsWith('/#')) return;
+    const id = path.slice(2);
+    if (pathname === '/') {
+      event.preventDefault();
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   const navContainerClass = darkMode
     ? 'border-b border-slate-800 bg-slate-950/95 shadow-sm'
@@ -65,6 +76,7 @@ const Navbar = () => {
                 <Link
                   key={link.path}
                   href={link.path}
+                  onClick={(event) => handleNavClick(event, link.path)}
                   className={`smooth-underline transition-colors text-sm lg:text-base ${
                     isActive(link.path) ? navLinkActive : navLinkInactive
                   }`}
@@ -114,7 +126,7 @@ const Navbar = () => {
                 <Link
                   key={link.path}
                   href={link.path}
-                  onClick={() => setIsOpen(false)}
+                  onClick={(event) => handleNavClick(event, link.path)}
                   className={`block py-3 px-4 rounded-lg transition-all text-sm md:text-base ${
                     isActive(link.path)
                       ? 'bg-sky-600 text-white'
