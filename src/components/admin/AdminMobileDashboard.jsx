@@ -14,10 +14,12 @@ import {
   Phone,
   RefreshCw,
   RotateCcw,
+  Stethoscope,
   Trophy,
   Users,
 } from 'lucide-react';
 import AdminAwards from './AdminAwards';
+import AdminSurgeries from './AdminSurgeries';
 
 const statusOptions = ['Pending', 'Confirmed', 'Completed', 'Cancelled'];
 
@@ -136,35 +138,49 @@ const AdminMobileDashboard = ({
           })}
         </div>
 
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-3 gap-2">
           <button
             type="button"
             onClick={() => setAdminMenu('appointments')}
-            className={`flex items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm font-semibold ${
+            className={`flex items-center justify-center gap-1.5 rounded-xl px-2 py-3 text-xs font-semibold ${
               adminMenu === 'appointments'
                 ? 'bg-[#2f6bff] text-white shadow-sm'
                 : 'border border-slate-200 bg-white text-[#2f6bff] dark:border-slate-700 dark:bg-slate-900'
             }`}
           >
-            <Calendar className="h-4 w-4" />
+            <Calendar className="h-4 w-4 shrink-0" />
             Appointments
           </button>
           <button
             type="button"
             onClick={() => setAdminMenu('awards')}
-            className={`flex items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm font-semibold ${
+            className={`flex items-center justify-center gap-1.5 rounded-xl px-2 py-3 text-xs font-semibold ${
               adminMenu === 'awards'
                 ? 'bg-[#2f6bff] text-white shadow-sm'
                 : 'border border-slate-200 bg-white text-[#2f6bff] dark:border-slate-700 dark:bg-slate-900'
             }`}
           >
-            <Trophy className="h-4 w-4" />
+            <Trophy className="h-4 w-4 shrink-0" />
             Awards
+          </button>
+          <button
+            type="button"
+            onClick={() => setAdminMenu('surgeries')}
+            className={`flex items-center justify-center gap-1.5 rounded-xl px-2 py-3 text-xs font-semibold ${
+              adminMenu === 'surgeries'
+                ? 'bg-[#2f6bff] text-white shadow-sm'
+                : 'border border-slate-200 bg-white text-[#2f6bff] dark:border-slate-700 dark:bg-slate-900'
+            }`}
+          >
+            <Stethoscope className="h-4 w-4 shrink-0" />
+            Surgeries
           </button>
         </div>
 
         {adminMenu === 'awards' ? (
           <AdminAwards compact />
+        ) : adminMenu === 'surgeries' ? (
+          <AdminSurgeries compact />
         ) : (
           <>
             <div className="grid grid-cols-2 gap-3">

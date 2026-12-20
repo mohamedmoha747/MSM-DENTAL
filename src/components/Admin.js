@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { motion } from 'framer-motion';
 import AdminAwards from './admin/AdminAwards';
+import AdminSurgeries from './admin/AdminSurgeries';
 import AdminMobileDashboard from './admin/AdminMobileDashboard';
 
 const Admin = () => {
@@ -548,7 +549,7 @@ const Admin = () => {
           </div>
         </motion.div>
 
-        <div className="flex gap-2 mb-6">
+        <div className="flex flex-wrap gap-2 mb-6">
           <button
             type="button"
             onClick={() => setAdminMenu('appointments')}
@@ -563,11 +564,19 @@ const Admin = () => {
           >
             Awards
           </button>
+          <button
+            type="button"
+            onClick={() => setAdminMenu('surgeries')}
+            className={`px-4 py-2 rounded-lg font-semibold text-sm ${adminMenu === 'surgeries' ? 'bg-blue-600 text-white' : 'border-2 border-blue-600 text-blue-600'}`}
+          >
+            Our Surgeries
+          </button>
         </div>
 
         {adminMenu === 'awards' && <AdminAwards />}
+        {adminMenu === 'surgeries' && <AdminSurgeries />}
 
-        <div className={adminMenu === 'awards' ? 'hidden' : undefined}>
+        <div className={adminMenu !== 'appointments' ? 'hidden' : undefined}>
         {/* Dashboard Stats */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
