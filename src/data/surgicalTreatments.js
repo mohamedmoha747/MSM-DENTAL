@@ -139,16 +139,16 @@ export const surgicalTreatments = [
     ],
     clinicalPhotos: [
       {
-        id: 'mec-clinical-1',
-        src: '/images/surgical-treatments/mucoepidermoid-carcinoma/clinical/1.jpg',
-        alt: 'Mucoepidermoid Carcinoma excised surgical specimen photograph',
-        caption: 'Clinical Case Photograph 01 — Excised surgical specimen documentation',
-      },
-      {
         id: 'mec-clinical-2',
         src: '/images/surgical-treatments/mucoepidermoid-carcinoma/clinical/2.png',
         alt: 'Mucoepidermoid Carcinoma intraoral palatal clinical presentation',
-        caption: 'Clinical Case Photograph 02 — Pre-operative intraoral palatal clinical presentation',
+        caption: 'Clinical Case Photograph 01 — Pre-operative intraoral palatal clinical presentation',
+      },
+      {
+        id: 'mec-clinical-1',
+        src: '/images/surgical-treatments/mucoepidermoid-carcinoma/clinical/1.jpg',
+        alt: 'Mucoepidermoid Carcinoma excised surgical specimen photograph',
+        caption: 'Clinical Case Photograph 02 — Excised surgical specimen documentation',
       },
       {
         id: 'mec-clinical-4',
