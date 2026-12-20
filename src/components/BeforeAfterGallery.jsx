@@ -55,10 +55,12 @@ const ComparisonCard = ({
         </span>
       </div>
 
-      {/* Orientation-matched responsive frame — full fit on mobile, tablet & desktop with zero crop */}
+      {/* Orientation-matched responsive frame — consistent tall card on mobile, full fit on tablet & desktop */}
       <div
         className={`relative w-full overflow-hidden ${
-          isPortrait ? 'aspect-[3/4] max-h-[380px] sm:max-h-[420px]' : 'aspect-[4/3] max-h-[360px] sm:max-h-[400px]'
+          isPortrait
+            ? 'aspect-[3/4] max-h-[380px] sm:max-h-[420px]'
+            : 'aspect-[3/4] max-h-[380px] sm:aspect-[4/3] sm:max-h-[400px]'
         } ${src ? 'bg-slate-950' : 'bg-slate-100 dark:bg-slate-800/90'}`}
       >
         {src ? (
@@ -74,7 +76,9 @@ const ComparisonCard = ({
                 onDetectOrientation?.(naturalHeight > naturalWidth);
               }
             }}
-            className="absolute inset-0 h-full w-full object-contain"
+            className={`absolute inset-0 h-full w-full ${
+              isPortrait ? 'object-contain' : 'object-cover sm:object-contain'
+            }`}
           />
         ) : (
           <NeutralPlaceholder label={placeholderTitle} subtitle={placeholderSubtitle} />
