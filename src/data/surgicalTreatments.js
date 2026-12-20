@@ -151,6 +151,12 @@ export const surgicalTreatments = [
         caption: 'Clinical Case Photograph 02 — Excised surgical specimen documentation',
       },
       {
+        id: 'mec-clinical-3',
+        src: '/images/surgical-treatments/mucoepidermoid-carcinoma/clinical/3.png',
+        alt: 'Panoramic radiograph clinical documentation',
+        caption: 'Clinical Case Photograph 03 — Radiographic clinical documentation',
+      },
+      {
         id: 'mec-clinical-4',
         src: '/images/surgical-treatments/mucoepidermoid-carcinoma/clinical/4.png',
         alt: 'Axial CT scan clinical documentation of the maxillary region',
