@@ -191,10 +191,8 @@ const BeforeAfterGallery = ({ cases = [], treatmentTitle = '', clinicalNotice = 
       {/* Main Comparison Viewport */}
       {viewMode === 'side-by-side' ? (
         <div
-          className={`mx-auto grid gap-2.5 sm:gap-4 ${
-            isPortrait
-              ? 'max-w-2xl grid-cols-2'
-              : 'max-w-full grid-cols-1 sm:grid-cols-2'
+          className={`mx-auto grid grid-cols-2 gap-2.5 sm:gap-4 ${
+            isPortrait ? 'max-w-2xl' : 'max-w-full'
           }`}
           onTouchStart={(event) => setTouchStartX(event.touches[0].clientX)}
           onTouchEnd={(event) => {
