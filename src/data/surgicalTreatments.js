@@ -19,7 +19,7 @@ export const surgicalTreatments = [
       'Structured healing follow-ups and custom final prosthetic restoration',
     ],
     // Main treatment photograph (e.g., '/images/surgical-treatments/dental-implants/main.jpg')
-    treatmentImage: '/images/surgical-treatments/dental-implants/clinical/1.jpg',
+    treatmentImage: '/images/surgical-treatments/dental-implants/clinical/1.png',
     treatmentImageAlt: 'Panoramic radiograph showing dental implant placement at MSM Dental Clinic',
     clinicalNotice: null,
     // Add as many patient cases as needed by appending objects to this array.
@@ -75,19 +75,19 @@ export const surgicalTreatments = [
     clinicalPhotos: [
       {
         id: 'implant-clinical-1',
-        src: '/images/surgical-treatments/dental-implants/clinical/1.jpg',
+        src: '/images/surgical-treatments/dental-implants/clinical/1.png',
         alt: 'Panoramic radiograph showing dental implant placement, Dental Implants clinical case 1',
         caption: 'Clinical Case Photograph 01 — Panoramic radiograph documenting dental implant placement',
       },
       {
         id: 'implant-clinical-2',
-        src: '/images/surgical-treatments/dental-implants/clinical/2.png',
+        src: '/images/surgical-treatments/dental-implants/clinical/2.jpg',
         alt: 'Panoramic radiograph showing multiple dental implants, Dental Implants clinical case 2',
         caption: 'Clinical Case Photograph 02 — Panoramic radiograph documenting multi-implant placement',
       },
       {
         id: 'implant-clinical-3',
-        src: '/images/surgical-treatments/dental-implants/clinical/3.jpg',
+        src: '/images/surgical-treatments/dental-implants/clinical/3.png',
         alt: 'Panoramic radiograph showing implant placement in the upper arch, Dental Implants clinical case 3',
         caption: 'Clinical Case Photograph 03 — Panoramic radiograph documenting implant placement review',
       },
