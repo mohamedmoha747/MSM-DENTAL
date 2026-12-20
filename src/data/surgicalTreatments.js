@@ -31,10 +31,10 @@ export const surgicalTreatments = [
         description:
           'Pre-operative edentulous site evaluation followed by surgical implant placement and final prosthetic crown restoration.',
         // e.g., '/images/surgical-treatments/dental-implants/before-after/case-1-before.jpg'
-        beforeImage: null,
+        beforeImage: '/images/surgical-treatments/dental-implants/before-after/case-1-before.jpg',
         beforeAlt: 'Dental Implants Case 01 - Before surgical treatment',
         // e.g., '/images/surgical-treatments/dental-implants/before-after/case-1-after.jpg'
-        afterImage: null,
+        afterImage: '/images/surgical-treatments/dental-implants/before-after/case-1-after.jpg',
         afterAlt: 'Dental Implants Case 01 - After surgical treatment',
       },
       {
@@ -42,11 +42,33 @@ export const surgicalTreatments = [
         caseLabel: 'Case 02',
         title: 'Multi-Unit Implant Rehabilitation',
         description:
-          'Planned multi-unit implant placement designed to restore posterior chewing stability and balanced occlusion.',
-        beforeImage: null,
+          'Planned implant placement designed to restore chewing stability and balanced occlusion.',
+        beforeImage: '/images/surgical-treatments/dental-implants/before-after/case-2-before.jpg',
         beforeAlt: 'Dental Implants Case 02 - Before surgical treatment',
-        afterImage: null,
+        afterImage: '/images/surgical-treatments/dental-implants/before-after/case-2-after.jpg',
         afterAlt: 'Dental Implants Case 02 - After surgical treatment',
+      },
+      {
+        id: 'implant-case-3',
+        caseLabel: 'Case 03',
+        title: 'Posterior Dental Implant Placement',
+        description:
+          'Pre-operative posterior edentulous ridge evaluation followed by surgical dental implant placement.',
+        beforeImage: '/images/surgical-treatments/dental-implants/before-after/case-3-before.jpg',
+        beforeAlt: 'Dental Implants Case 03 - Before surgical treatment',
+        afterImage: '/images/surgical-treatments/dental-implants/before-after/case-3-after.jpg',
+        afterAlt: 'Dental Implants Case 03 - After surgical treatment',
+      },
+      {
+        id: 'implant-case-4',
+        caseLabel: 'Case 04',
+        title: 'Mandibular Premolar Implant Placement',
+        description:
+          'Pre-operative missing tooth site assessment followed by precision dental implant placement between adjacent teeth.',
+        beforeImage: '/images/surgical-treatments/dental-implants/before-after/case-4-before.jpg',
+        beforeAlt: 'Dental Implants Case 04 - Before surgical treatment',
+        afterImage: '/images/surgical-treatments/dental-implants/before-after/case-4-after.jpg',
+        afterAlt: 'Dental Implants Case 04 - After surgical treatment',
       },
     ],
     // Additional clinical case photographs (e.g., surgical planning, healing milestones).

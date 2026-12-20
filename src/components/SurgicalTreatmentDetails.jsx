@@ -169,7 +169,7 @@ const SurgicalTreatmentDetails = ({ slug }) => {
 
   if (loading) {
     return (
-      <section className="min-h-screen bg-[#eef3fb] px-4 py-20 dark:bg-slate-900">
+      <section className="min-h-screen bg-[#eef3fb] px-4 pt-28 pb-20 dark:bg-slate-900">
         <div className="mx-auto max-w-2xl rounded-[28px] bg-white p-8 text-center shadow-xl dark:bg-slate-800 md:p-12">
           <p className="text-sm font-medium text-slate-600 dark:text-slate-300">Loading surgical treatment...</p>
         </div>
@@ -179,7 +179,7 @@ const SurgicalTreatmentDetails = ({ slug }) => {
 
   if (!treatment) {
     return (
-      <section className="min-h-screen bg-[#eef3fb] px-4 py-20 dark:bg-slate-900">
+      <section className="min-h-screen bg-[#eef3fb] px-4 pt-28 pb-20 dark:bg-slate-900">
         <div className="mx-auto max-w-2xl rounded-[28px] bg-white p-8 text-center shadow-xl dark:bg-slate-800 md:p-12">
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white md:text-3xl">
             Surgical treatment not found
@@ -202,7 +202,7 @@ const SurgicalTreatmentDetails = ({ slug }) => {
   const otherTreatment = surgicalTreatments.find((item) => item.slug !== treatment.slug);
 
   return (
-    <section className="bg-[#eef3fb] px-4 py-12 text-slate-900 dark:bg-slate-900 dark:text-slate-100 md:py-16">
+    <section className="bg-[#eef3fb] px-4 pt-24 pb-12 text-slate-900 dark:bg-slate-900 dark:text-slate-100 md:pt-28 md:pb-16">
       <div className="mx-auto max-w-5xl space-y-10 md:space-y-12">
         {/* Top Navigation + Header */}
         <div>
