@@ -550,7 +550,7 @@ const AppointmentForm = () => {
             whileHover={{ scale: loading ? 1 : 1.02 }}
             whileTap={{ scale: loading ? 1 : 0.98 }}
             disabled={loading}
-            className="flex h-[56px] w-full items-center justify-center gap-2 rounded-[12px] bg-primary-500 px-6 py-0 text-base font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-primary-600 hover:shadow-lg hover:shadow-primary-500/50 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 md:h-auto md:rounded-lg md:py-3"
+            className="flex h-[56px] w-full items-center justify-center gap-2 rounded-full bg-[#0f2557] px-6 py-0 text-base font-bold text-white shadow-lg shadow-blue-900/20 transition-all duration-300 hover:scale-[1.02] hover:bg-[#16357a] hover:shadow-xl active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 md:h-auto md:py-3.5"
           >
             {loading ? (
               <>
