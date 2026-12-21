@@ -407,6 +407,26 @@ const AppointmentForm = () => {
 
           <motion.div variants={itemVariants}>
             <label className={labelClass}>
+              Select Doctor <span className="text-red-500">*</span>
+            </label>
+            <select
+              name="doctor"
+              value={formData.doctor}
+              onChange={handleChange}
+              className={fieldClass(false)}
+            >
+              <option value="sameer">Dr. Sameer</option>
+              <option value="fahmitha">Dr. Fahmitha</option>
+            </select>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+              {formData.doctor === 'fahmitha'
+                ? '⚕️ Available at Adirampattinam only (10:00 AM - 1:00 PM)'
+                : '⚕️ Select date to see available branches'}
+            </p>
+          </motion.div>
+
+          <motion.div variants={itemVariants}>
+            <label className={labelClass}>
               Select Branch <span className="text-red-500">*</span>
             </label>
             {getAvailableBranches().length === 0 && formData.date ? (
@@ -431,26 +451,6 @@ const AppointmentForm = () => {
             {validationErrors.branch && (
               <p className="text-red-500 text-xs mt-1">{validationErrors.branch}</p>
             )}
-          </motion.div>
-
-          <motion.div variants={itemVariants}>
-            <label className={labelClass}>
-              Select Doctor <span className="text-red-500">*</span>
-            </label>
-            <select
-              name="doctor"
-              value={formData.doctor}
-              onChange={handleChange}
-              className={fieldClass(false)}
-            >
-              <option value="sameer">Dr. Sameer</option>
-              <option value="fahmitha">Dr. Fahmitha</option>
-            </select>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-              {formData.doctor === 'fahmitha'
-                ? '⚕️ Available at Adirampattinam only (10:00 AM - 1:00 PM)'
-                : '⚕️ Select date to see available branches'}
-            </p>
           </motion.div>
 
           <motion.div variants={itemVariants}>
