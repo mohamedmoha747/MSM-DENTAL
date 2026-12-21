@@ -145,16 +145,16 @@ export const surgicalTreatments = [
         caption: 'Clinical Case Photograph 01 — Pre-operative intraoral palatal clinical presentation',
       },
       {
-        id: 'mec-clinical-1',
-        src: '/images/surgical-treatments/mucoepidermoid-carcinoma/clinical/1.jpg',
-        alt: 'Mucoepidermoid Carcinoma excised surgical specimen photograph',
-        caption: 'Clinical Case Photograph 02 — Excised surgical specimen documentation',
-      },
-      {
         id: 'mec-clinical-4',
         src: '/images/surgical-treatments/mucoepidermoid-carcinoma/clinical/4.png',
         alt: 'Axial CT scan clinical documentation of the maxillary region',
-        caption: 'Clinical Case Photograph 04 — Axial CT scan documentation',
+        caption: 'Clinical Case Photograph 02 — Axial CT scan documentation',
+      },
+      {
+        id: 'mec-clinical-1',
+        src: '/images/surgical-treatments/mucoepidermoid-carcinoma/clinical/1.jpg',
+        alt: 'Mucoepidermoid Carcinoma excised surgical specimen photograph',
+        caption: 'Clinical Case Photograph 03 — Excised surgical specimen documentation',
       },
     ],
   },
