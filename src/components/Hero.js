@@ -26,7 +26,7 @@ const Hero = () => {
   };
 
   return (
-    <section className="pt-20 md:pt-24 pb-16 md:pb-20 px-4 bg-gradient-to-br from-accent-100 to-white dark:from-slate-900 dark:to-slate-800 min-h-screen flex items-center">
+    <section id="home" className="scroll-mt-24 pt-20 md:pt-24 pb-16 md:pb-20 px-4 bg-gradient-to-br from-accent-100 to-white dark:from-slate-900 dark:to-slate-800 min-h-screen flex items-center">
       <div className="container mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center">
           {/* Text Content */}

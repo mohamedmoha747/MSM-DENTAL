@@ -13,17 +13,22 @@ const Navbar = () => {
 
   const navLinks = [
     { name: 'Home', path: '/' },
-    { name: 'About', path: '/about' },
-    { name: 'Our Treatments', path: '/our-treatments' },
-    { name: 'Doctors', path: '/doctors' },
+    { name: 'About', path: '/#about' },
+    { name: 'Our Treatments', path: '/#our-treatments' },
+    { name: 'Doctors', path: '/#doctors' },
     { name: 'Our Awards', path: '/#awards' },
-    { name: 'Contact', path: '/contact' },
+    { name: 'Contact', path: '/#contact' },
   ];
 
   const isActive = (path) => pathname === path;
 
   const handleNavClick = (event, path) => {
     setIsOpen(false);
+    if (path === '/' && pathname === '/') {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     if (!path.startsWith('/#')) return;
     const id = path.slice(2);
     if (pathname === '/') {

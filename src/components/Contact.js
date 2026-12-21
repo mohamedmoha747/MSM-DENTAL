@@ -43,7 +43,7 @@ const Contact = () => {
   };
 
   return (
-    <section className="py-16 md:py-20 lg:py-24 px-4 bg-white dark:bg-slate-900">
+    <section id="contact" className="scroll-mt-24 py-16 md:py-20 lg:py-24 px-4 bg-white dark:bg-slate-900">
       <div className="container mx-auto max-w-6xl">
         <motion.div
           initial="hidden"

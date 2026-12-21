@@ -68,7 +68,7 @@ const Treatment = () => {
   };
 
   return (
-    <section className="py-16 md:py-20 lg:py-24 px-4 bg-accent-50 dark:bg-slate-800">
+    <section id="our-treatments" className="scroll-mt-24 py-16 md:py-20 lg:py-24 px-4 bg-accent-50 dark:bg-slate-800">
       <div className="container mx-auto max-w-6xl">
         {/* Section Header */}
         <motion.div

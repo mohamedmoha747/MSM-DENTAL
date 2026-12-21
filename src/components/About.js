@@ -24,7 +24,7 @@ const About = () => {
   };
 
   return (
-    <section className="py-16 md:py-20 lg:py-24 px-4 bg-accent-50 dark:bg-slate-900">
+    <section id="about" className="scroll-mt-24 py-16 md:py-20 lg:py-24 px-4 bg-accent-50 dark:bg-slate-900">
       <div className="container mx-auto max-w-4xl">
         <motion.div
           variants={containerVariants}
