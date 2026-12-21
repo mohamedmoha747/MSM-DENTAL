@@ -407,18 +407,29 @@ const AppointmentForm = () => {
 
           <motion.div variants={itemVariants}>
             <label className={labelClass}>
-              Email <span className="text-red-500">*</span>
+              Select Branch <span className="text-red-500">*</span>
             </label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              className={fieldClass(validationErrors.email)}
-              required
-            />
-            {validationErrors.email && (
-              <p className="text-red-500 text-xs mt-1">{validationErrors.email}</p>
+            {getAvailableBranches().length === 0 && formData.date ? (
+              <div className="p-3 rounded-lg bg-red-100 dark:bg-red-500/20 text-red-700 dark:text-red-300 text-sm">
+                Doctor not available on this date
+              </div>
+            ) : (
+              <select
+                name="branch"
+                value={formData.branch}
+                onChange={handleChange}
+                className={fieldClass(validationErrors.branch)}
+              >
+                <option value="">Select Branch</option>
+                {getAvailableBranches().map((branch) => (
+                  <option key={branch} value={branch}>
+                    {branch}
+                  </option>
+                ))}
+              </select>
+            )}
+            {validationErrors.branch && (
+              <p className="text-red-500 text-xs mt-1">{validationErrors.branch}</p>
             )}
           </motion.div>
 
@@ -461,29 +472,18 @@ const AppointmentForm = () => {
 
           <motion.div variants={itemVariants}>
             <label className={labelClass}>
-              Select Branch <span className="text-red-500">*</span>
+              Email <span className="text-red-500">*</span>
             </label>
-            {getAvailableBranches().length === 0 && formData.date ? (
-              <div className="p-3 rounded-lg bg-red-100 dark:bg-red-500/20 text-red-700 dark:text-red-300 text-sm">
-                Doctor not available on this date
-              </div>
-            ) : (
-              <select
-                name="branch"
-                value={formData.branch}
-                onChange={handleChange}
-                className={fieldClass(validationErrors.branch)}
-              >
-                <option value="">Select Branch</option>
-                {getAvailableBranches().map((branch) => (
-                  <option key={branch} value={branch}>
-                    {branch}
-                  </option>
-                ))}
-              </select>
-            )}
-            {validationErrors.branch && (
-              <p className="text-red-500 text-xs mt-1">{validationErrors.branch}</p>
+            <input
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              className={fieldClass(validationErrors.email)}
+              required
+            />
+            {validationErrors.email && (
+              <p className="text-red-500 text-xs mt-1">{validationErrors.email}</p>
             )}
           </motion.div>
 
