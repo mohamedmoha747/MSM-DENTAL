@@ -321,9 +321,9 @@ const AppointmentForm = () => {
 
   const allScheduleSlots = availableSlots.length > 0 ? availableSlots : getAllScheduleSlots();
 
-  const labelClass = 'mb-1.5 block text-base font-semibold text-gray-700 dark:text-gray-300 md:mb-2';
+  const labelClass = 'mb-1.5 block text-base font-medium text-gray-700 dark:text-gray-300 md:mb-2 md:font-semibold';
   const fieldClass = (hasError) =>
-    `h-[52px] w-full rounded-xl border px-3 py-0 text-base transition-colors focus:outline-none dark:bg-slate-700 dark:text-white md:h-auto md:rounded-lg md:border-2 md:p-3 ${
+    `h-[54px] w-full rounded-[12px] border px-3.5 py-0 text-base transition-colors focus:outline-none dark:bg-slate-700 dark:text-white md:h-auto md:rounded-lg md:border-2 md:p-3 ${
       hasError
         ? 'border-red-500 dark:border-red-500'
         : 'border-slate-200 focus:border-primary-500 dark:border-slate-600 dark:focus:border-primary-400 md:border-gray-300 md:dark:border-slate-600'
@@ -349,15 +349,15 @@ const AppointmentForm = () => {
   };
 
   return (
-    <section id="appointment" className="scroll-mt-24 bg-gradient-to-b from-[#7caeff] via-[#d7e6ff] to-white px-4 py-10 dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 md:py-20 lg:py-24">
+    <section id="appointment" className="scroll-mt-24 bg-gradient-to-b from-[#7caeff] via-[#d7e6ff] to-white px-4 py-8 dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 md:py-20 lg:py-24">
       <div className="container mx-auto max-w-2xl">
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="mb-6 text-center md:mb-12"
+          className="mb-5 text-center md:mb-12"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-primary-500 to-primary-600 dark:from-blue-400 dark:to-blue-300 bg-clip-text text-transparent">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 md:mb-4 bg-gradient-to-r from-primary-500 to-primary-600 dark:from-blue-400 dark:to-blue-300 bg-clip-text text-transparent">
             Book Appointment
           </h2>
           <div className="h-1 w-16 md:w-20 bg-gradient-to-r from-primary-500 to-primary-600 mx-auto rounded-full"></div>
@@ -369,7 +369,7 @@ const AppointmentForm = () => {
           whileInView="visible"
           viewport={{ once: true }}
           onSubmit={handleSubmit}
-          className="space-y-3.5 rounded-xl bg-white p-5 shadow-[0_8px_28px_rgba(15,23,42,0.08)] transition-all duration-300 hover:shadow-lg dark:bg-slate-800 md:space-y-6 md:p-6 md:shadow-md"
+          className="space-y-4 rounded-[12px] bg-white p-5 shadow-[0_8px_28px_rgba(15,23,42,0.08)] transition-all duration-300 hover:shadow-lg dark:bg-slate-800 md:space-y-6 md:rounded-xl md:p-6 md:shadow-md"
         >
           <motion.div variants={itemVariants}>
             <label className={labelClass}>
@@ -550,7 +550,7 @@ const AppointmentForm = () => {
             whileHover={{ scale: loading ? 1 : 1.02 }}
             whileTap={{ scale: loading ? 1 : 0.98 }}
             disabled={loading}
-            className="flex h-[54px] w-full items-center justify-center gap-2 rounded-xl bg-primary-500 px-6 py-0 text-base font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-primary-600 hover:shadow-lg hover:shadow-primary-500/50 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 md:h-auto md:rounded-lg md:py-3"
+            className="flex h-[56px] w-full items-center justify-center gap-2 rounded-[12px] bg-primary-500 px-6 py-0 text-base font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-primary-600 hover:shadow-lg hover:shadow-primary-500/50 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 md:h-auto md:rounded-lg md:py-3"
           >
             {loading ? (
               <>
