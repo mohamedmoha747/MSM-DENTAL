@@ -30,7 +30,7 @@ const SurgicalTreatments = () => {
   return (
     <section
       id="surgical-treatments"
-      className="scroll-mt-24 bg-[#eef3fb] px-4 py-14 dark:bg-slate-900 md:py-20"
+      className="scroll-mt-24 bg-gradient-to-b from-[#7caeff] via-[#d7e6ff] to-white px-4 py-14 dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 md:py-20"
     >
       <div className="mx-auto max-w-6xl">
         {/* Section Header */}

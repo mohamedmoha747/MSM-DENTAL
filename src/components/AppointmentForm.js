@@ -349,7 +349,7 @@ const AppointmentForm = () => {
   };
 
   return (
-    <section id="appointment" className="scroll-mt-24 bg-accent-100 px-4 py-10 dark:bg-slate-900 md:py-20 lg:py-24">
+    <section id="appointment" className="scroll-mt-24 bg-gradient-to-b from-[#7caeff] via-[#d7e6ff] to-white px-4 py-10 dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 md:py-20 lg:py-24">
       <div className="container mx-auto max-w-2xl">
         <motion.div
           initial="hidden"

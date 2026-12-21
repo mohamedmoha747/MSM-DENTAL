@@ -39,7 +39,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-gradient-to-b from-blue-600 to-blue-700 dark:from-slate-900 dark:to-slate-950 text-white py-12 md:py-16 lg:py-20 px-4">
+    <footer className="bg-gradient-to-b from-[#7caeff] via-[#d7e6ff] to-white dark:from-slate-900 dark:to-slate-950 text-[#0f2557] dark:text-white py-12 md:py-16 lg:py-20 px-4 border-t border-blue-200/70 dark:border-slate-800">
       <div className="container mx-auto">
         <motion.div
           variants={containerVariants}
@@ -54,11 +54,11 @@ const Footer = () => {
               <img
                 src="/images/logo.png"
                 alt="MSM Dental Logo"
-                className="w-10 h-10 md:w-12 md:h-12 rounded-md object-cover border border-white/30"
+                className="w-10 h-10 md:w-12 md:h-12 rounded-md object-cover border border-white/80 dark:border-white/30 shadow-sm"
               />
               <div>
-                <h3 className="text-lg md:text-xl font-bold text-white">MSM Dental and Faciomaxillary Centre</h3>
-                <p className="text-blue-100 text-sm md:text-base mt-1">
+                <h3 className="text-lg md:text-xl font-bold text-[#0f2557] dark:text-white">MSM Dental and Faciomaxillary Centre</h3>
+                <p className="text-[#1e3a73] dark:text-blue-100 text-sm md:text-base mt-1">
                   Excellence in dental care with modern technology and compassionate service.
                 </p>
               </div>
@@ -67,13 +67,13 @@ const Footer = () => {
 
           {/* Quick Links */}
           <motion.div variants={itemVariants}>
-            <h4 className="text-base md:text-lg font-bold mb-4">Quick Links</h4>
+            <h4 className="text-base md:text-lg font-bold mb-4 text-[#0f2557] dark:text-white">Quick Links</h4>
             <ul className="space-y-2">
               {footerLinks.map((link) => (
                 <li key={link.path}>
                   <Link
                     href={link.path}
-                    className="text-blue-100 hover:text-white smooth-underline transition-colors text-sm md:text-base"
+                    className="text-[#1e3a73] hover:text-[#0f2557] dark:text-blue-100 dark:hover:text-white smooth-underline transition-colors text-sm md:text-base"
                   >
                     {link.name}
                   </Link>
@@ -84,17 +84,17 @@ const Footer = () => {
 
           {/* Contact Info */}
           <motion.div variants={itemVariants}>
-            <h4 className="text-base md:text-lg font-bold mb-4">Contact Info</h4>
-            <ul className="space-y-2 text-blue-100">
+            <h4 className="text-base md:text-lg font-bold mb-4 text-[#0f2557] dark:text-white">Contact Info</h4>
+            <ul className="space-y-2 text-[#1e3a73] dark:text-blue-100">
               <li className="flex items-start space-x-2">
                 <span className="text-sm md:text-base">📞</span>
-                <a href="tel:+918438436757" className="hover:text-white transition-colors text-sm md:text-base">
+                <a href="tel:+918438436757" className="hover:text-[#0f2557] dark:hover:text-white transition-colors text-sm md:text-base">
                   +91 843 843 6757
                 </a>
               </li>
               <li className="flex items-start space-x-2">
                 <span className="text-sm md:text-base">✉️</span>
-                <a href="mailto:info@msmdental.com" className="hover:text-white transition-colors text-sm md:text-base">
+                <a href="mailto:info@msmdental.com" className="hover:text-[#0f2557] dark:hover:text-white transition-colors text-sm md:text-base">
                   info@msmdental.com
                 </a>
               </li>
@@ -107,7 +107,7 @@ const Footer = () => {
 
           {/* Social Media */}
           <motion.div variants={itemVariants}>
-            <h4 className="text-base md:text-lg font-bold mb-4">Follow Us</h4>
+            <h4 className="text-base md:text-lg font-bold mb-4 text-[#0f2557] dark:text-white">Follow Us</h4>
             <div className="flex space-x-3 md:space-x-4">
               {socialLinks.map((social) => (
                 <motion.a
@@ -116,7 +116,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.2, rotate: 10 }}
-                  className="w-8 md:w-10 h-8 md:h-10 bg-white/20 hover:bg-white/30 rounded-lg flex items-center justify-center transition-all"
+                  className="w-8 md:w-10 h-8 md:h-10 bg-white/80 hover:bg-white border border-blue-200/80 dark:bg-white/20 dark:hover:bg-white/30 dark:border-transparent rounded-full flex items-center justify-center shadow-sm transition-all"
                   title={social.name}
                 >
                   <span className="text-sm md:text-lg">
@@ -132,14 +132,14 @@ const Footer = () => {
         </motion.div>
 
         {/* Divider */}
-        <div className="border-t border-white/20 my-6 md:my-8"></div>
+        <div className="border-t border-blue-200/80 dark:border-white/20 my-6 md:my-8"></div>
 
         {/* Bottom */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="text-center text-blue-100"
+          className="text-center text-[#1e3a73] dark:text-blue-100"
         >
           <p className="text-xs md:text-sm">
             © {new Date().getFullYear()} MSM Dental and Faciomaxillary Centre. All rights reserved.

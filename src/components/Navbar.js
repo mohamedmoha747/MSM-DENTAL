@@ -38,17 +38,17 @@ const Navbar = () => {
   };
 
   const navContainerClass = darkMode
-    ? 'border-b border-slate-800 bg-slate-950/95 shadow-sm'
-    : 'border-b border-slate-200 bg-white shadow-sm';
+    ? 'border-b border-slate-800 bg-slate-950/95 backdrop-blur-md shadow-sm'
+    : 'border-b border-blue-100 bg-white/90 backdrop-blur-md shadow-sm shadow-blue-900/5';
   const navLinkInactive = darkMode
-    ? 'text-slate-300 hover:text-sky-300'
-    : 'text-slate-900 hover:text-sky-600';
+    ? 'text-slate-300 hover:text-blue-300'
+    : 'text-[#0f2557] hover:text-blue-600';
   const navLinkActive = darkMode
-    ? 'text-sky-300 font-semibold'
-    : 'text-sky-600 font-semibold';
+    ? 'text-blue-300 font-semibold'
+    : 'text-blue-600 font-semibold';
   const themeButtonClass = darkMode
-    ? 'p-2 rounded-lg bg-slate-700 text-white transition-all hover:scale-110 text-lg md:text-xl'
-    : 'p-2 rounded-lg bg-slate-100 text-slate-900 transition-all hover:scale-110 text-lg md:text-xl';
+    ? 'p-2 rounded-full bg-slate-800 text-white transition-all hover:scale-110 text-lg md:text-xl'
+    : 'p-2 rounded-full bg-blue-50 text-[#0f2557] transition-all hover:scale-110 text-lg md:text-xl';
 
   return (
     <nav className="fixed w-full top-0 z-50">

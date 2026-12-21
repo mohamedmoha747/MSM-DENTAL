@@ -26,7 +26,10 @@ const Hero = () => {
   };
 
   return (
-    <section id="home" className="scroll-mt-24 pt-20 md:pt-24 pb-16 md:pb-20 px-4 bg-gradient-to-br from-accent-100 to-white dark:from-slate-900 dark:to-slate-800 min-h-screen flex items-center">
+    <section
+      id="home"
+      className="scroll-mt-24 pt-24 md:pt-28 pb-16 md:pb-20 px-4 bg-gradient-to-b from-[#7caeff] via-[#d7e6ff] to-white dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 min-h-screen flex items-center"
+    >
       <div className="container mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center">
           {/* Text Content */}
@@ -36,22 +39,34 @@ const Hero = () => {
             animate="visible"
             className="text-center lg:text-left"
           >
-            <motion.h1 variants={itemVariants} className="mb-4 md:mb-6 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold bg-gradient-to-r from-primary-500 to-primary-600 dark:from-blue-400 dark:to-blue-300 bg-clip-text text-transparent">
+            <motion.h1
+              variants={itemVariants}
+              className="mb-4 md:mb-6 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-[#0f2557] dark:text-white"
+            >
               Best Dental Clinic in Adirampattinam & Pattukottai
             </motion.h1>
-            <motion.h2 variants={itemVariants} className="text-2xl sm:text-3xl md:text-4xl font-semibold mb-4 md:mb-6 text-gray-700 dark:text-gray-300">
+            <motion.h2
+              variants={itemVariants}
+              className="text-2xl sm:text-3xl md:text-4xl font-semibold mb-4 md:mb-6 text-[#1e3a73] dark:text-blue-200"
+            >
               MSM Dental and Faciomaxillary Center — Expert Specialists
             </motion.h2>
-            <motion.p variants={itemVariants} className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-8 md:mb-10 leading-relaxed">
+            <motion.p
+              variants={itemVariants}
+              className="text-base sm:text-lg md:text-xl text-slate-700 dark:text-slate-300 mb-8 md:mb-10 leading-relaxed"
+            >
               Serving Adirampattinam and Pattukottai with high-quality dental care — root canal, braces, implants, cosmetic dentistry, and routine teeth cleaning. Book appointments online for your preferred branch today.
             </motion.p>
             <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <a href="#appointment" className="bg-primary-500 hover:bg-primary-600 text-white px-6 md:px-8 py-3 md:py-4 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-primary-500/50 hover:scale-105 active:scale-95 text-base md:text-lg">
+              <a
+                href="#appointment"
+                className="bg-[#0f2557] hover:bg-[#16357a] text-white px-7 md:px-9 py-3.5 md:py-4 rounded-full font-semibold transition-all duration-300 shadow-lg shadow-blue-900/20 hover:shadow-xl hover:scale-105 active:scale-95 text-base md:text-lg"
+              >
                 Book Appointment
               </a>
               <Link
-                href="/about"
-                className="border-2 border-primary-500 text-primary-500 dark:text-primary-400 dark:border-primary-400 px-6 md:px-8 py-3 md:py-4 rounded-lg font-semibold transition-all hover:bg-primary-500 hover:text-white dark:hover:bg-primary-400 dark:hover:text-slate-900 text-base md:text-lg text-center"
+                href="/#about"
+                className="border border-blue-200 bg-white/90 text-[#0f2557] dark:bg-slate-800 dark:text-blue-300 dark:border-slate-600 px-7 md:px-9 py-3.5 md:py-4 rounded-full font-semibold transition-all hover:bg-white hover:shadow-md dark:hover:bg-slate-700 text-base md:text-lg text-center"
               >
                 Learn More
               </Link>
@@ -66,11 +81,11 @@ const Hero = () => {
             className="flex justify-center lg:justify-end"
           >
             <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-primary-500/20 to-primary-600/20 rounded-2xl blur-3xl"></div>
+              <div className="absolute inset-0 bg-gradient-to-tr from-blue-400/30 to-white/60 rounded-3xl blur-3xl"></div>
               <img
                 src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&h=600&fit=crop"
                 alt="Dental Clinic"
-                className="relative w-full max-w-md lg:max-w-lg h-auto rounded-2xl shadow-2xl"
+                className="relative w-full max-w-md lg:max-w-lg h-auto rounded-3xl border-4 border-white/80 shadow-2xl shadow-blue-900/15 dark:border-slate-700"
               />
             </div>
           </motion.div>

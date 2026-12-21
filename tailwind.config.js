@@ -1,18 +1,18 @@
 /** @type {import('tailwindcss').Config} */
 
-// Sampled from the provided swatch: main #2f6bff, darker bar #2456e0
+// White & Blue clinical theme palette (sky-to-white surfaces + deep navy accents)
 const brandBlue = {
-  50: '#eef3ff',
-  100: '#dce7ff',
-  200: '#c0d4ff',
-  300: '#94b4ff',
-  400: '#6b92ff',
-  500: '#2f6bff',
-  600: '#2456e0',
-  700: '#1c45b8',
-  800: '#173892',
-  900: '#142f78',
-  950: '#0d1c4a',
+  50: '#f3f7ff',
+  100: '#e5eeff',
+  200: '#c7dcff',
+  300: '#9cc0ff',
+  400: '#6fa2ff',
+  500: '#3b7bfa',
+  600: '#2563eb',
+  700: '#1d4ed8',
+  800: '#16357a',
+  900: '#0f2557',
+  950: '#091738',
 };
 
 module.exports = {
@@ -25,8 +25,8 @@ module.exports = {
         blue: brandBlue,
         sky: brandBlue,
         accent: {
-          50: '#f5f5f5',
-          100: '#e6f7ff',
+          50: '#f5f9ff',
+          100: '#e8f1ff',
         },
         slate: {
           50: '#f8fafc',
