@@ -59,5 +59,6 @@ export function slotsFor(doctor, branch, date) {
   return docConfig.schedule
     .filter((entry) => entry.branches.includes(branch) && entry.days.includes(weekday))
     .flatMap((entry) => entry.intervals || [])
-    .flatMap((interval) => generateTimeSlots(interval, 20));
+    .flatMap((interval) => generateTimeSlots(interval, 20))
+    .filter((slot) => slot !== '12:50');
 }

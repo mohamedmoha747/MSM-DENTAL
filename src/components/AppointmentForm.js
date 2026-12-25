@@ -160,7 +160,7 @@ const AppointmentForm = () => {
       slots.push(...generateTimeSlots(interval, 20));
     });
 
-    return slots;
+    return slots.filter((slot) => slot !== '12:50');
   };
 
   // Format time for display

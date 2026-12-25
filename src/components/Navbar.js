@@ -17,7 +17,7 @@ const Navbar = () => {
     { name: 'Our Treatments', path: '/#our-treatments' },
     { name: 'Doctors', path: '/#doctors' },
     { name: 'Our Awards', path: '/#awards' },
-    { name: 'Contact', path: '/#contact' },
+    { name: 'Contact Us', path: '/#contact' },
   ];
 
   const isActive = (path) => pathname === path;
