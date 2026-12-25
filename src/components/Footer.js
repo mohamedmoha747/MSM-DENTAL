@@ -5,12 +5,35 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import useSiteSection from '../hooks/useSiteSection';
 
+const HOURS_FALLBACK = [
+  {
+    title: 'Pattukkottai Branch',
+    meta: 'Mon, Tue, Wed, Thu & Sat · Morning · 9:30 AM – 1:00 PM',
+  },
+  {
+    title: 'Adirampattinam Branch',
+    meta: 'Fri & Sun Morning · 9:30 AM – 1:00 PM\nEvening · 5:00 PM – 8:00 PM',
+  },
+];
+
+const hourLines = (meta) =>
+  String(meta || '')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .flatMap((line) => {
+      const parts = line.split(' · ').map((part) => part.trim()).filter(Boolean);
+      if (parts.length >= 3) return [parts[0], parts.slice(1).join(' · ')];
+      return [line];
+    });
+
 const Footer = () => {
-  const branches = useSiteSection('contact', []);
+  const branches = useSiteSection('contact', HOURS_FALLBACK);
   const primaryPhone = branches[0]?.subtitle || '+91 843 843 6757';
-  const hoursText = branches.length
-    ? branches.map((item) => `${item.title?.replace(' Branch', '') || ''} ${String(item.meta || '').replace(/\n/g, ', ')}`.trim()).join(' · ')
-    : 'Pattukkottai 9:30 AM – 1:00 PM · Adirampattinam Fri & Sun morning, daily evening';
+  const hourBlocks = (branches.length ? branches : HOURS_FALLBACK).map((item) => ({
+    name: String(item.title || '').replace(' Branch', ''),
+    lines: hourLines(item.meta),
+  }));
   const socialLinks = [
     { icon: 'f', name: 'Facebook', url: 'https://facebook.com' },
     { icon: 'twitter', name: 'Twitter', url: 'https://twitter.com' },
@@ -104,9 +127,20 @@ const Footer = () => {
                   info@msmdental.com
                 </a>
               </li>
-              <li className="flex items-start space-x-2">
-                <span className="text-sm md:text-base">🕐</span>
-                <span className="text-sm md:text-base">{hoursText}</span>
+              <li className="flex items-start gap-2">
+                <span className="mt-0.5 text-sm md:text-base">🕐</span>
+                <div className="min-w-0 space-y-2.5">
+                  {hourBlocks.map((branch) => (
+                    <div key={branch.name} className="rounded-2xl bg-white/70 px-3 py-2.5 shadow-sm dark:bg-white/10">
+                      <p className="text-sm font-bold text-[#0f2557] dark:text-white">{branch.name}</p>
+                      {branch.lines.map((line) => (
+                        <p key={line} className="mt-0.5 text-xs leading-5 text-[#1e3a73] dark:text-blue-100 md:text-sm">
+                          {line}
+                        </p>
+                      ))}
+                    </div>
+                  ))}
+                </div>
               </li>
             </ul>
           </motion.div>

@@ -22,16 +22,24 @@ const CONTACT_FALLBACK = [
   },
 ];
 
+const hourLines = (meta) =>
+  String(meta || '')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .flatMap((line) => {
+      const parts = line.split(' · ').map((part) => part.trim()).filter(Boolean);
+      if (parts.length >= 3) return [parts[0], parts.slice(1).join(' · ')];
+      return [line];
+    });
+
 const Contact = () => {
   const branches = useSiteSection('contact', CONTACT_FALLBACK).map((item) => ({
     name: item.title,
     address: item.description,
     phone: item.subtitle,
     email: item.extra,
-    hours: String(item.meta || '')
-      .split('\n')
-      .map((line) => line.trim())
-      .filter(Boolean),
+    hours: hourLines(item.meta),
   }));
 
   const inquiries = [
@@ -49,7 +57,9 @@ const Contact = () => {
     },
     {
       label: 'Working Hours',
-      value: 'Pattukkottai 9:30 AM – 1:00 PM · Adirampattinam Fri & Sun morning and daily evening',
+      value: branches
+        .map((branch) => `${String(branch.name || '').replace(' Branch', '')}\n${(Array.isArray(branch.hours) ? branch.hours : [branch.hours]).join('\n')}`)
+        .join('\n\n'),
       icon: Clock3,
     },
   ];
@@ -180,7 +190,9 @@ const Contact = () => {
                   <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
                     {item.label}
                   </p>
-                  <p className="mt-1 text-sm font-semibold text-[#0f2557] dark:text-white">{item.value}</p>
+                  <p className={`mt-1 text-sm font-semibold text-[#0f2557] dark:text-white ${item.label === 'Working Hours' ? 'whitespace-pre-line leading-6' : ''}`}>
+                    {item.value}
+                  </p>
                 </>
               );
 
