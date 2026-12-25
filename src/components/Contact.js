@@ -11,7 +11,7 @@ const Contact = () => {
       address: 'No. 95, S.R.V Complex, Nadimuthu Nagar, Pattukkottai',
       phone: '+91 843 843 6757',
       email: 'pattukkottai@msmdental.com',
-      hours: 'Morning · 9:30 AM – 1:00 PM',
+      hours: 'Mon, Tue, Wed, Thu & Sat · Morning · 9:30 AM – 1:00 PM',
     },
     {
       name: 'Adirampattinam Branch',
