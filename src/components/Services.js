@@ -4,29 +4,34 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { slugify } from '../utils/slug';
+import useSiteSection from '../hooks/useSiteSection';
+
+const TREATMENT_FALLBACK = [
+  { category: 'Dental Services', title: 'General Dentistry', image: '/images/General-dentistry.jpeg', description: 'Routine care and preventive treatments for optimal oral health' },
+  { category: 'Dental Services', title: 'Root Canal Treatment', image: '/images/ROOT-CANEL.jpeg', description: 'Relief from tooth pain and infection' },
+  { category: 'Dental Services', title: 'Crown and Bridges', image: '/images/crown-bridges.jpeg', description: 'Restore damaged teeth and fill gaps with natural-looking solutions' },
+  { category: 'Dental Services', title: 'Dental Implants', image: '/images/Dental-implants.jpeg', description: 'Permanent tooth replacement with a stable foundation' },
+  { category: 'Dental Services', title: 'Orthodontic Braces', image: '/images/Orthodontic.jpeg', description: 'Align teeth and correct bite issues' },
+  { category: 'Dental Services', title: 'Aligners', image: '/images/Aligners.jpeg', description: 'Discrete and comfortable teeth straightening solution' },
+  { category: 'Maxillofacial Surgeries', title: 'Facial Bone Fractures', image: '/images/Facial-Bone.jpeg', description: 'Expert surgical repair of jaw and facial bone injuries' },
+  { category: 'Maxillofacial Surgeries', title: 'Orthognathic Surgeries', image: '/images/orthognathic.png', description: 'Corrective jaw surgery for proper alignment and function' },
+  { category: 'Maxillofacial Surgeries', title: 'Oral and Facial Cyst & Tumors', image: '/images/cyst-tumors.jpeg', description: 'Safe removal of oral cysts and facial tumors' },
+];
 
 const Treatment = () => {
-  const treatmentCategories = [
-    {
-      category: 'Dental Services',
-      treatments: [
-        { name: 'General Dentistry', image: '/images/General-dentistry.jpeg', description: 'Routine care and preventive treatments for optimal oral health' },
-        { name: 'Root Canal Treatment', image: '/images/ROOT-CANEL.jpeg', description: 'Relief from tooth pain and infection' },
-        { name: 'Crown and Bridges', image: '/images/crown-bridges.jpeg', description: 'Restore damaged teeth and fill gaps with natural-looking solutions' },
-        { name: 'Dental Implants', image: '/images/Dental-implants.jpeg', description: 'Permanent tooth replacement with a stable foundation' },
-        { name: 'Orthodontic Braces', image: '/images/Orthodontic.jpeg', description: 'Align teeth and correct bite issues' },
-        { name: 'Aligners', image: '/images/Aligners.jpeg', description: 'Discrete and comfortable teeth straightening solution' },
-      ]
-    },
-    {
-      category: 'Maxillofacial Surgeries',
-      treatments: [
-        { name: 'Facial Bone Fractures', image: '/images/Facial-Bone.jpeg', description: 'Expert surgical repair of jaw and facial bone injuries' },
-        { name: 'Orthognathic Surgeries', image: '/images/orthognathic.png', description: 'Corrective jaw surgery for proper alignment and function' },
-        { name: 'Oral and Facial Cyst & Tumors', image: '/images/cyst-tumors.jpeg', description: 'Safe removal of oral cysts and facial tumors' },
-      ]
-    }
-  ];
+  const items = useSiteSection('treatment', TREATMENT_FALLBACK);
+  const treatmentCategories = items.reduce((groups, item) => {
+    const category = item.category || 'Dental Services';
+    const existing = groups.find((group) => group.category === category);
+    const treatment = {
+      name: item.title,
+      image: item.image,
+      description: item.description,
+    };
+    if (existing) existing.treatments.push(treatment);
+    else groups.push({ category, treatments: [treatment] });
+    return groups;
+  }, []);
 
   const containerVariants = {
     hidden: { opacity: 0 },

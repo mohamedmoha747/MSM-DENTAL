@@ -5,6 +5,8 @@ import axios from 'axios';
 import { motion } from 'framer-motion';
 import AdminAwards from './admin/AdminAwards';
 import AdminSurgeries from './admin/AdminSurgeries';
+import AdminSiteContent from './admin/AdminSiteContent';
+import AdminReviews from './admin/AdminReviews';
 import AdminMobileDashboard from './admin/AdminMobileDashboard';
 
 const Admin = () => {
@@ -571,10 +573,26 @@ const Admin = () => {
           >
             Our Surgeries
           </button>
+          <button
+            type="button"
+            onClick={() => setAdminMenu('website')}
+            className={`px-4 py-2 rounded-lg font-semibold text-sm ${adminMenu === 'website' ? 'bg-blue-600 text-white' : 'border-2 border-blue-600 text-blue-600'}`}
+          >
+            Website
+          </button>
+          <button
+            type="button"
+            onClick={() => setAdminMenu('reviews')}
+            className={`px-4 py-2 rounded-lg font-semibold text-sm ${adminMenu === 'reviews' ? 'bg-blue-600 text-white' : 'border-2 border-blue-600 text-blue-600'}`}
+          >
+            Reviews
+          </button>
         </div>
 
         {adminMenu === 'awards' && <AdminAwards />}
         {adminMenu === 'surgeries' && <AdminSurgeries />}
+        {adminMenu === 'website' && <AdminSiteContent />}
+        {adminMenu === 'reviews' && <AdminReviews />}
 
         <div className={adminMenu !== 'appointments' ? 'hidden' : undefined}>
         {/* Dashboard Stats */}

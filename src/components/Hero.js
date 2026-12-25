@@ -3,8 +3,20 @@
 import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import useSiteSection from '../hooks/useSiteSection';
+
+const HERO_FALLBACK = [
+  {
+    title: 'Best Dental Clinic in Adirampattinam & Pattukottai',
+    subtitle: 'MSM Dental and Faciomaxillary Center — Expert Specialists',
+    description:
+      'Serving Adirampattinam and Pattukottai with high-quality dental care — root canal, braces, implants, cosmetic dentistry, and routine teeth cleaning. Book appointments online for your preferred branch today.',
+    image: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&h=600&fit=crop',
+  },
+];
 
 const Hero = () => {
+  const hero = useSiteSection('hero', HERO_FALLBACK)[0] || HERO_FALLBACK[0];
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -43,19 +55,19 @@ const Hero = () => {
               variants={itemVariants}
               className="mb-4 md:mb-6 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-[#0f2557] dark:text-white"
             >
-              Best Dental Clinic in Adirampattinam & Pattukottai
+              {hero.title}
             </motion.h1>
             <motion.h2
               variants={itemVariants}
               className="text-2xl sm:text-3xl md:text-4xl font-semibold mb-4 md:mb-6 text-[#1e3a73] dark:text-blue-200"
             >
-              MSM Dental and Faciomaxillary Center — Expert Specialists
+              {hero.subtitle}
             </motion.h2>
             <motion.p
               variants={itemVariants}
               className="text-base sm:text-lg md:text-xl text-slate-700 dark:text-slate-300 mb-8 md:mb-10 leading-relaxed"
             >
-              Serving Adirampattinam and Pattukottai with high-quality dental care — root canal, braces, implants, cosmetic dentistry, and routine teeth cleaning. Book appointments online for your preferred branch today.
+              {hero.description}
             </motion.p>
             <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <a
@@ -83,7 +95,7 @@ const Hero = () => {
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-tr from-blue-400/30 to-white/60 rounded-3xl blur-3xl"></div>
               <img
-                src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&h=600&fit=crop"
+                src={hero.image || HERO_FALLBACK[0].image}
                 alt="Dental Clinic"
                 className="relative w-full max-w-md lg:max-w-lg h-auto rounded-3xl border-4 border-white/80 shadow-2xl shadow-blue-900/15 dark:border-slate-700"
               />

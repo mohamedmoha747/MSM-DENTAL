@@ -3,24 +3,36 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Building2, Clock3, Mail, Map, MapPin, Phone } from 'lucide-react';
+import useSiteSection from '../hooks/useSiteSection';
+
+const CONTACT_FALLBACK = [
+  {
+    title: 'Pattukkottai Branch',
+    description: 'No. 95, S.R.V Complex, Nadimuthu Nagar, Pattukkottai',
+    subtitle: '+91 843 843 6757',
+    extra: 'pattukkottai@msmdental.com',
+    meta: 'Mon, Tue, Wed, Thu & Sat · Morning · 9:30 AM – 1:00 PM',
+  },
+  {
+    title: 'Adirampattinam Branch',
+    description: 'No. 25B/70, Old Post Office Road, Adirampattinam',
+    subtitle: '+91 900 333 2337',
+    extra: 'adirampattinam@msmdental.com',
+    meta: 'Fri & Sun Morning · 9:30 AM – 1:00 PM\nEvening · 5:00 PM – 8:00 PM',
+  },
+];
 
 const Contact = () => {
-  const branches = [
-    {
-      name: 'Pattukkottai Branch',
-      address: 'No. 95, S.R.V Complex, Nadimuthu Nagar, Pattukkottai',
-      phone: '+91 843 843 6757',
-      email: 'pattukkottai@msmdental.com',
-      hours: 'Mon, Tue, Wed, Thu & Sat · Morning · 9:30 AM – 1:00 PM',
-    },
-    {
-      name: 'Adirampattinam Branch',
-      address: 'No. 25B/70, Old Post Office Road, Adirampattinam',
-      phone: '+91 900 333 2337',
-      email: 'adirampattinam@msmdental.com',
-      hours: ['Fri & Sun Morning · 9:30 AM – 1:00 PM', 'Evening · 5:00 PM – 8:00 PM'],
-    },
-  ];
+  const branches = useSiteSection('contact', CONTACT_FALLBACK).map((item) => ({
+    name: item.title,
+    address: item.description,
+    phone: item.subtitle,
+    email: item.extra,
+    hours: String(item.meta || '')
+      .split('\n')
+      .map((line) => line.trim())
+      .filter(Boolean),
+  }));
 
   const inquiries = [
     {
@@ -109,7 +121,7 @@ const Contact = () => {
 
               <div className="mt-4 space-y-3 border-t border-slate-100 pt-4 dark:border-slate-700">
                 <a
-                  href={`tel:${branch.phone}`}
+                  href={`tel:${String(branch.phone || '').replace(/\s/g, '')}`}
                   className="flex items-center gap-3 text-sm text-slate-700 transition hover:text-[#0f2557] dark:text-slate-200"
                 >
                   <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-50 text-[#0f2557] dark:bg-slate-700 dark:text-blue-300">

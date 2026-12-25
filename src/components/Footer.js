@@ -3,8 +3,14 @@
 import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import useSiteSection from '../hooks/useSiteSection';
 
 const Footer = () => {
+  const branches = useSiteSection('contact', []);
+  const primaryPhone = branches[0]?.subtitle || '+91 843 843 6757';
+  const hoursText = branches.length
+    ? branches.map((item) => `${item.title?.replace(' Branch', '') || ''} ${String(item.meta || '').replace(/\n/g, ', ')}`.trim()).join(' · ')
+    : 'Pattukkottai 9:30 AM – 1:00 PM · Adirampattinam Fri & Sun morning, daily evening';
   const socialLinks = [
     { icon: 'f', name: 'Facebook', url: 'https://facebook.com' },
     { icon: 'twitter', name: 'Twitter', url: 'https://twitter.com' },
@@ -88,8 +94,8 @@ const Footer = () => {
             <ul className="space-y-2 text-[#1e3a73] dark:text-blue-100">
               <li className="flex items-start space-x-2">
                 <span className="text-sm md:text-base">📞</span>
-                <a href="tel:+918438436757" className="hover:text-[#0f2557] dark:hover:text-white transition-colors text-sm md:text-base">
-                  +91 843 843 6757
+                <a href={`tel:${String(primaryPhone).replace(/\s/g, '')}`} className="hover:text-[#0f2557] dark:hover:text-white transition-colors text-sm md:text-base">
+                  {primaryPhone}
                 </a>
               </li>
               <li className="flex items-start space-x-2">
@@ -100,7 +106,7 @@ const Footer = () => {
               </li>
               <li className="flex items-start space-x-2">
                 <span className="text-sm md:text-base">🕐</span>
-                <span className="text-sm md:text-base">Pattukkottai 9:30 AM – 1:00 PM · Adirampattinam Fri & Sun morning, daily evening</span>
+                <span className="text-sm md:text-base">{hoursText}</span>
               </li>
             </ul>
           </motion.div>

@@ -2,28 +2,35 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import useSiteSection from '../hooks/useSiteSection';
 
 const defaultDoctorImage = '/images/default-doctor.svg';
 
+const DOCTOR_FALLBACK = [
+  {
+    title: 'Dr. M.M. Sheik Sameerudeen',
+    subtitle: 'BDS., MDS (OMFS), F. Implantology',
+    description: 'Consultant Oral Maxillofacial Surgeon & Implantologist',
+    meta: 'Reg. No: 19469',
+    image: '/images/sammer.jpeg',
+  },
+  {
+    title: 'Dr. A. Fahmitha Sameerudeen',
+    subtitle: 'BDS., MBA (H.M), FMAC',
+    description: 'Dental Surgeon & Cosmetologist',
+    meta: 'Reg. No: 27733',
+    image: '',
+  },
+];
+
 const Doctors = () => {
-  const doctors = [
-    {
-      name: 'Dr. M.M. Sheik Sameerudeen',
-      qualifications: 'BDS., MDS (OMFS), F. Implantology',
-      specialization: 'Consultant Oral Maxillofacial Surgeon & Implantologist',
-      regNo: 'Reg. No: 19469',
-      image: '/images/sammer.jpeg',
-      color: 'from-blue-500 to-cyan-500'
-    },
-    {
-      name: 'Dr. A. Fahmitha Sameerudeen',
-      qualifications: 'BDS., MBA (H.M), FMAC',
-      specialization: 'Dental Surgeon & Cosmetologist',
-      regNo: 'Reg. No: 27733',
-      image: '',
-      color: 'from-purple-500 to-pink-500'
-    },
-  ];
+  const doctors = useSiteSection('doctor', DOCTOR_FALLBACK).map((doctor) => ({
+    name: doctor.title,
+    qualifications: doctor.subtitle,
+    specialization: doctor.description,
+    regNo: doctor.meta,
+    image: doctor.image,
+  }));
 
   const containerVariants = {
     hidden: { opacity: 0 },

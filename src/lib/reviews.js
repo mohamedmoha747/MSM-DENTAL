@@ -38,3 +38,11 @@ export async function createReview(body) {
   const created = await Review.create({ name, review, rating, city, branch });
   return { status: 201, body: created };
 }
+
+export async function deleteReview(id) {
+  await connectDB();
+  if (!mongoose.Types.ObjectId.isValid(id)) return { status: 404, body: { message: 'Review not found.' } };
+  const deleted = await Review.findByIdAndDelete(id);
+  if (!deleted) return { status: 404, body: { message: 'Review not found.' } };
+  return { status: 200, body: { ok: true } };
+}

@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import SocialActivitiesGallery from './SocialActivitiesGallery';
+import { listSiteItems } from '../lib/siteContent';
 
 const IMAGE_PATTERN = /\.(jpe?g|png|webp)$/i;
 const YEAR_FOLDER = /^(19|20)\d{2}$/;
@@ -79,6 +80,23 @@ const loadSocialActivitySlides = () => {
   );
 };
 
-const SocialActivities = () => <SocialActivitiesGallery slides={loadSocialActivitySlides()} />;
+const SocialActivities = async () => {
+  const slides = loadSocialActivitySlides();
+  try {
+    const items = await listSiteItems('social');
+    items.forEach((item) => {
+      if (!item.image) return;
+      slides.push({
+        id: `cms-${item._id}`,
+        src: item.image,
+        title: item.title || item.category || 'Social Activities',
+        year: '',
+      });
+    });
+  } catch (error) {
+    // Keep the existing gallery photos if the database is unavailable.
+  }
+  return <SocialActivitiesGallery slides={slides} />;
+};
 
 export default SocialActivities;

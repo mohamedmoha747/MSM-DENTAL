@@ -14,12 +14,16 @@ import {
   Phone,
   RefreshCw,
   RotateCcw,
+  LayoutGrid,
+  MessageSquare,
   Stethoscope,
   Trophy,
   Users,
 } from 'lucide-react';
 import AdminAwards from './AdminAwards';
 import AdminSurgeries from './AdminSurgeries';
+import AdminSiteContent from './AdminSiteContent';
+import AdminReviews from './AdminReviews';
 
 const statusOptions = ['Pending', 'Confirmed', 'Completed', 'Cancelled'];
 
@@ -111,7 +115,7 @@ const AdminMobileDashboard = ({
             </span>
             <div className="min-w-0">
               <p className="text-lg font-bold leading-tight">Admin Dashboard</p>
-              <p className="mt-0.5 text-xs text-white/80">Manage appointments, awards and more</p>
+              <p className="mt-0.5 text-xs text-white/80">Manage appointments and website content</p>
             </div>
           </div>
         </div>
@@ -138,49 +142,42 @@ const AdminMobileDashboard = ({
           })}
         </div>
 
-        <div className="grid grid-cols-3 gap-2">
-          <button
-            type="button"
-            onClick={() => setAdminMenu('appointments')}
-            className={`flex items-center justify-center gap-1.5 rounded-xl px-2 py-3 text-xs font-semibold ${
-              adminMenu === 'appointments'
-                ? 'bg-[#2f6bff] text-white shadow-sm'
-                : 'border border-slate-200 bg-white text-[#2f6bff] dark:border-slate-700 dark:bg-slate-900'
-            }`}
-          >
-            <Calendar className="h-4 w-4 shrink-0" />
-            Appointments
-          </button>
-          <button
-            type="button"
-            onClick={() => setAdminMenu('awards')}
-            className={`flex items-center justify-center gap-1.5 rounded-xl px-2 py-3 text-xs font-semibold ${
-              adminMenu === 'awards'
-                ? 'bg-[#2f6bff] text-white shadow-sm'
-                : 'border border-slate-200 bg-white text-[#2f6bff] dark:border-slate-700 dark:bg-slate-900'
-            }`}
-          >
-            <Trophy className="h-4 w-4 shrink-0" />
-            Awards
-          </button>
-          <button
-            type="button"
-            onClick={() => setAdminMenu('surgeries')}
-            className={`flex items-center justify-center gap-1.5 rounded-xl px-2 py-3 text-xs font-semibold ${
-              adminMenu === 'surgeries'
-                ? 'bg-[#2f6bff] text-white shadow-sm'
-                : 'border border-slate-200 bg-white text-[#2f6bff] dark:border-slate-700 dark:bg-slate-900'
-            }`}
-          >
-            <Stethoscope className="h-4 w-4 shrink-0" />
-            Surgeries
-          </button>
+        <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {[
+            { id: 'appointments', label: 'Appointments', icon: Calendar },
+            { id: 'awards', label: 'Awards', icon: Trophy },
+            { id: 'surgeries', label: 'Surgeries', icon: Stethoscope },
+            { id: 'website', label: 'Website', icon: LayoutGrid },
+            { id: 'reviews', label: 'Reviews', icon: MessageSquare },
+          ].map((tab) => {
+            const Icon = tab.icon;
+            const active = adminMenu === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setAdminMenu(tab.id)}
+                className={`flex h-11 shrink-0 items-center gap-1.5 rounded-full px-4 text-sm font-semibold ${
+                  active
+                    ? 'bg-[#2f6bff] text-white shadow-sm'
+                    : 'border border-slate-200 bg-white text-[#2f6bff] dark:border-slate-700 dark:bg-slate-900'
+                }`}
+              >
+                <Icon className="h-4 w-4 shrink-0" />
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
 
         {adminMenu === 'awards' ? (
           <AdminAwards compact />
         ) : adminMenu === 'surgeries' ? (
           <AdminSurgeries compact />
+        ) : adminMenu === 'website' ? (
+          <AdminSiteContent />
+        ) : adminMenu === 'reviews' ? (
+          <AdminReviews />
         ) : (
           <>
             <div className="grid grid-cols-2 gap-3">

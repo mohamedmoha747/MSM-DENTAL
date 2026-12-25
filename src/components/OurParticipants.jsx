@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import ParticipantsGallery from './ParticipantsGallery';
+import { listSiteItems } from '../lib/siteContent';
 
 const IMAGE_PATTERN = /\.(jpe?g|png|webp)$/i;
 
@@ -52,6 +53,22 @@ const loadParticipantSlides = () => {
   );
 };
 
-const OurParticipants = () => <ParticipantsGallery slides={loadParticipantSlides()} />;
+const OurParticipants = async () => {
+  const slides = loadParticipantSlides();
+  try {
+    const items = await listSiteItems('participants');
+    items.forEach((item) => {
+      if (!item.image) return;
+      slides.push({
+        id: `cms-${item._id}`,
+        src: item.image,
+        title: item.title || 'Participants',
+      });
+    });
+  } catch (error) {
+    // Keep the existing gallery photos if the database is unavailable.
+  }
+  return <ParticipantsGallery slides={slides} />;
+};
 
 export default OurParticipants;

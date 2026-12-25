@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
+import axios from 'axios';
 import { slugify } from '../utils/slug';
 
 const treatments = {
@@ -372,6 +373,7 @@ const TreatmentDetails = () => {
   const params = useParams();
   const name = Array.isArray(params?.name) ? params.name[0] : params?.name;
   const [passedTreatment, setPassedTreatment] = useState(null);
+  const [cmsTreatment, setCmsTreatment] = useState(null);
 
   useEffect(() => {
     try {
@@ -386,7 +388,40 @@ const TreatmentDetails = () => {
     }
   }, [name]);
 
-  const treatment = treatments[slugify(name)] || passedTreatment;
+  useEffect(() => {
+    let active = true;
+    axios
+      .get('/api/site-content?section=treatment')
+      .then((response) => {
+        if (!active || !Array.isArray(response.data)) return;
+        const match = response.data.find((item) => slugify(item.title) === slugify(name));
+        if (!match) return;
+        setCmsTreatment({
+          title: match.title,
+          name: match.title,
+          image: match.image,
+          banner: match.image,
+          description: match.description,
+          shortDescription: match.description,
+          longDescription: match.description,
+        });
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [name]);
+
+  const baseTreatment = treatments[slugify(name)] || passedTreatment;
+  const treatment = cmsTreatment
+    ? {
+        ...baseTreatment,
+        ...cmsTreatment,
+        longDescription: baseTreatment?.longDescription || cmsTreatment.longDescription,
+        benefits: baseTreatment?.benefits,
+        procedure: baseTreatment?.procedure,
+      }
+    : baseTreatment;
 
   useEffect(() => {
     window.scrollTo(0, 0);

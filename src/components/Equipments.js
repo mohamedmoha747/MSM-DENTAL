@@ -2,14 +2,20 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import useSiteSection from '../hooks/useSiteSection';
+
+const EQUIPMENT_FALLBACK = [
+  { title: 'Digital X-Ray', meta: '📸' },
+  { title: 'Modern Sterilization Equipment', meta: '🧪' },
+  { title: 'Advanced Dental Chairs', meta: '🪑' },
+  { title: 'Precision Tools for Surgery', meta: '🔧' },
+];
 
 const Equipments = () => {
-  const equipments = [
-    { name: 'Digital X-Ray', icon: '📸' },
-    { name: 'Modern Sterilization Equipment', icon: '🧪' },
-    { name: 'Advanced Dental Chairs', icon: '🪑' },
-    { name: 'Precision Tools for Surgery', icon: '🔧' },
-  ];
+  const equipments = useSiteSection('equipment', EQUIPMENT_FALLBACK).map((item) => ({
+    name: item.title,
+    icon: item.meta || '🦷',
+  }));
 
   const containerVariants = {
     hidden: { opacity: 0 },

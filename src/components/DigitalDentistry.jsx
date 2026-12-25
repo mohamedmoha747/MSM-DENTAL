@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import DigitalDentistryGallery from './DigitalDentistryGallery';
+import { listSiteItems } from '../lib/siteContent';
 
 const IMAGE_PATTERN = /\.(jpe?g|png|webp)$/i;
 
@@ -62,6 +63,22 @@ const loadDigitalDentistrySlides = () => {
   );
 };
 
-const DigitalDentistry = () => <DigitalDentistryGallery slides={loadDigitalDentistrySlides()} />;
+const DigitalDentistry = async () => {
+  const slides = loadDigitalDentistrySlides();
+  try {
+    const items = await listSiteItems('digital');
+    items.forEach((item) => {
+      if (!item.image) return;
+      slides.push({
+        id: `cms-${item._id}`,
+        src: item.image,
+        title: item.title || item.category || 'Digital Dentistry',
+      });
+    });
+  } catch (error) {
+    // Keep the existing gallery photos if the database is unavailable.
+  }
+  return <DigitalDentistryGallery slides={slides} />;
+};
 
 export default DigitalDentistry;
