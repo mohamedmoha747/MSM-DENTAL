@@ -34,7 +34,7 @@ const About = () => {
           className="space-y-6 md:space-y-8"
         >
           <motion.div variants={itemVariants} className="text-center">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-primary-500 to-primary-600 dark:from-blue-400 dark:to-blue-300 bg-clip-text text-transparent">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-[#0f2557] dark:text-white">
               About Us
             </h2>
             <div className="h-1 w-16 md:w-20 bg-gradient-to-r from-primary-500 to-primary-600 mx-auto rounded-full"></div>

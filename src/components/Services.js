@@ -47,17 +47,6 @@ const Treatment = () => {
     },
   };
 
-  const cardHoverVariants = {
-    hover: {
-      y: -12,
-      scale: 1.02,
-      transition: {
-        duration: 0.3,
-        ease: "easeOut"
-      }
-    }
-  };
-
   const categoryVariants = {
     hidden: { opacity: 0, y: 30 },
     visible: {
@@ -77,7 +66,7 @@ const Treatment = () => {
           viewport={{ once: true }}
           className="text-center mb-16 md:mb-20"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-primary-500 to-primary-600 dark:from-blue-400 dark:to-blue-300 bg-clip-text text-transparent">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-[#0f2557] dark:text-white">
             Our Treatments
           </h2>
           <div className="h-1 w-16 md:w-20 bg-gradient-to-r from-primary-500 to-primary-600 mx-auto rounded-full"></div>
@@ -98,7 +87,7 @@ const Treatment = () => {
             >
               {/* Category Title */}
               <div className="text-center mb-10 md:mb-14">
-                <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary-600 dark:text-blue-400">
+                <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#0f2557] dark:text-white">
                   {categoryData.category}
                 </h3>
                 <div className="h-0.5 w-12 bg-primary-500 mx-auto mt-3 rounded-full"></div>
@@ -113,48 +102,36 @@ const Treatment = () => {
                 className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8"
               >
                 {categoryData.treatments.map((treatment, index) => (
-                  <motion.div
+                  <motion.article
                     key={index}
                     variants={itemVariants}
-                    whileHover="hover"
-                    className="bg-white dark:bg-slate-700 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 p-6 text-center overflow-hidden h-full flex flex-col"
+                    whileHover={{ y: -4 }}
+                    className="flex h-full flex-col rounded-[24px] bg-white p-4 text-center shadow-[0_10px_30px_rgba(15,37,87,0.10)] dark:bg-slate-800"
                   >
-                    <motion.div variants={cardHoverVariants} className="flex flex-col h-full">
-                      {/* Image Placeholder */}
-                      <div className="w-full h-48 md:h-56 mx-auto mb-4 rounded-xl overflow-hidden shadow-md bg-gradient-to-br from-primary-100 to-primary-200 dark:from-slate-600 dark:to-slate-500 flex items-center justify-center">
-                        <img
-                          src={treatment.image}
-                          alt={treatment.name}
-                          className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
-                          onError={(e) => {
-                            e.target.style.display = 'none';
-                          }}
-                        />
-                        <div className="absolute text-center hidden">
-                          <span className="text-gray-500 dark:text-gray-400 text-sm">Image placeholder</span>
-                        </div>
-                      </div>
-
-                      {/* Treatment Title */}
-                      <h4 className="text-lg md:text-xl font-semibold bg-gradient-to-r from-primary-500 to-primary-600 dark:from-blue-400 dark:to-blue-300 bg-clip-text text-transparent">
-                        {treatment.name}
-                      </h4>
-
-                      {/* Description */}
-                      <p className="mt-3 text-sm text-gray-600 dark:text-gray-300 leading-6 flex-grow">
-                        {treatment.description}
-                      </p>
-
-                      {/* Read More Button */}
-                      <Link
-                        href={`/treatment/${slugify(treatment.name)}`}
-                        onClick={() => sessionStorage.setItem('msm-selected-treatment', JSON.stringify(treatment))}
-                        className="mt-5 inline-flex items-center justify-center rounded-full bg-primary-500 px-5 py-3 text-sm font-medium text-white transition hover:bg-primary-600 shadow-md hover:shadow-lg"
-                      >
-                        Read More
-                      </Link>
-                    </motion.div>
-                  </motion.div>
+                    <div className="mb-4 h-40 w-full overflow-hidden rounded-2xl bg-slate-100 dark:bg-slate-700 md:h-44">
+                      <img
+                        src={treatment.image}
+                        alt={treatment.name}
+                        className="h-full w-full object-cover"
+                        onError={(e) => {
+                          e.target.style.display = 'none';
+                        }}
+                      />
+                    </div>
+                    <h4 className="text-lg font-semibold text-blue-600 dark:text-blue-300">
+                      {treatment.name}
+                    </h4>
+                    <p className="mt-2 flex-1 text-sm leading-6 text-slate-500 dark:text-slate-300">
+                      {treatment.description}
+                    </p>
+                    <Link
+                      href={`/treatment/${slugify(treatment.name)}`}
+                      onClick={() => sessionStorage.setItem('msm-selected-treatment', JSON.stringify(treatment))}
+                      className="mt-4 flex h-[56px] w-full items-center justify-center rounded-full bg-[#0f2557] px-6 text-base font-bold text-white shadow-lg shadow-blue-900/20 transition-all duration-300 hover:scale-[1.02] hover:bg-[#16357a] hover:shadow-xl active:scale-95 md:h-[48px] md:text-sm"
+                    >
+                      Read More
+                    </Link>
+                  </motion.article>
                 ))}
               </motion.div>
             </motion.div>

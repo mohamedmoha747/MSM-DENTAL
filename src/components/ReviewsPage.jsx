@@ -32,7 +32,7 @@ const ReviewsPage = () => {
         ) : (
           <div className="mt-8 space-y-5">
             {reviews.map((item) => (
-              <article key={item._id} className="rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-md">
+              <article key={item._id} className="rounded-[28px] bg-white p-6 shadow-[0_18px_40px_rgba(15,37,87,0.12)] dark:bg-slate-800">
                 <div className="text-yellow-400" aria-label={`${item.rating} out of 5 stars`}>
                   {'★'.repeat(item.rating)}
                   <span className="text-gray-300 dark:text-slate-600">{'★'.repeat(5 - item.rating)}</span>

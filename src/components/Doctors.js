@@ -58,7 +58,7 @@ const Doctors = () => {
           viewport={{ once: true }}
           className="text-center mb-12 md:mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-primary-500 to-primary-600 dark:from-blue-400 dark:to-blue-300 bg-clip-text text-transparent">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-[#0f2557] dark:text-white">
             Our Doctors
           </h2>
           <div className="h-1 w-16 md:w-20 bg-gradient-to-r from-primary-500 to-primary-600 mx-auto rounded-full"></div>
@@ -72,33 +72,36 @@ const Doctors = () => {
           className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 max-w-4xl mx-auto"
         >
           {doctors.map((doctor, index) => (
-            <motion.div
+            <motion.article
               key={index}
               variants={itemVariants}
-              whileHover={{ scale: 1.05 }}
-              className="doctor-card bg-white dark:bg-slate-800 rounded-[28px] shadow-md hover:shadow-lg transition-all duration-300 hover:scale-[1.02] text-center group p-6"
+              whileHover={{ y: -6 }}
+              className="relative flex min-h-[440px] flex-col overflow-hidden rounded-[28px] bg-slate-900 shadow-[0_18px_40px_rgba(15,37,87,0.18)]"
             >
-              <div className="doctor-image-container mb-4 md:mb-6">
-                <img
-                  src={doctor.image || defaultDoctorImage}
-                  alt={doctor.name}
-                  onError={handleImageError}
-                  className="doctor-image"
-                />
+              <img
+                src={doctor.image || defaultDoctorImage}
+                alt={doctor.name}
+                onError={handleImageError}
+                className="absolute inset-0 h-full w-full object-cover object-top"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
+              <div className="relative mt-auto flex flex-col p-5">
+                <h3 className="font-heading text-xl font-bold leading-snug text-white md:text-2xl">
+                  {doctor.name}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-white/75">
+                  {doctor.specialization}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white/90 backdrop-blur-sm">
+                    {doctor.qualifications}
+                  </span>
+                  <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white/90 backdrop-blur-sm">
+                    {doctor.regNo}
+                  </span>
+                </div>
               </div>
-              <h3 className="text-xl md:text-2xl font-bold mb-2 text-gray-900 dark:text-white">
-                {doctor.name}
-              </h3>
-              <p className="text-sm md:text-base text-primary-500 dark:text-blue-400 font-semibold mb-2 md:mb-3">
-                {doctor.qualifications}
-              </p>
-              <p className="text-sm md:text-base text-gray-700 dark:text-gray-300 mb-2">
-                {doctor.specialization}
-              </p>
-              <p className="text-xs md:text-sm text-gray-600 dark:text-gray-400">
-                {doctor.regNo}
-              </p>
-            </motion.div>
+            </motion.article>
           ))}
         </motion.div>
       </div>

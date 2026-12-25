@@ -60,12 +60,12 @@ const Equipments = () => {
               key={index}
               variants={itemVariants}
               whileHover={{ y: -10, rotateZ: 2 }}
-              className="bg-white dark:bg-slate-800 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105 text-center cursor-pointer p-6"
+              className="rounded-[28px] bg-white p-6 text-center shadow-[0_18px_40px_rgba(15,37,87,0.12)] transition-all duration-300 hover:-translate-y-1 dark:bg-slate-800"
             >
-              <div className="text-4xl md:text-6xl mb-3 md:mb-4">
+              <div className="text-4xl md:text-5xl mb-3 md:mb-4">
                 {equipment.icon}
               </div>
-              <h3 className="text-sm md:text-lg font-semibold text-gray-900 dark:text-white">
+              <h3 className="font-heading text-base font-bold text-[#0f2557] dark:text-white md:text-lg">
                 {equipment.name}
               </h3>
             </motion.div>

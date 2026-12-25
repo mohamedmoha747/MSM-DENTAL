@@ -51,7 +51,7 @@ const Contact = () => {
           viewport={{ once: true }}
           className="text-center mb-12 md:mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-primary-500 to-primary-600 dark:from-blue-400 dark:to-blue-300 bg-clip-text text-transparent">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-[#0f2557] dark:text-white">
             Contact Us
           </h2>
           <div className="h-1 w-16 md:w-20 bg-gradient-to-r from-primary-500 to-primary-600 mx-auto rounded-full"></div>
@@ -73,12 +73,12 @@ const Contact = () => {
               key={index}
               variants={itemVariants}
               whileHover={{ y: -5 }}
-              className="bg-white dark:bg-slate-800 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105 space-y-3 md:space-y-4 p-6"
+              className="rounded-[28px] bg-white p-6 shadow-[0_18px_40px_rgba(15,37,87,0.12)] transition-all duration-300 hover:-translate-y-1 dark:bg-slate-800 space-y-3 md:space-y-4"
             >
               <div className="flex items-start space-x-3">
                 <span className="text-3xl md:text-4xl">{branch.icon}</span>
                 <div className="flex-1">
-                  <h3 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">
+                  <h3 className="font-heading text-xl font-bold text-[#0f2557] dark:text-white md:text-2xl">
                     {branch.name}
                   </h3>
                   <p className="text-sm md:text-base text-gray-600 dark:text-gray-400 mt-2">

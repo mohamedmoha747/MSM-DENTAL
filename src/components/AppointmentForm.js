@@ -16,12 +16,7 @@ const doctorAvailability = {
         intervals: [{ start: '09:30', end: '13:00' }],
       },
       {
-        days: ['Friday', 'Sunday'],
-        branches: ['Adirampattinam'],
-        intervals: [{ start: '09:30', end: '13:00' }],
-      },
-      {
-        days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
         branches: ['Adirampattinam'],
         intervals: [{ start: '17:00', end: '20:15' }],
       },
@@ -357,7 +352,7 @@ const AppointmentForm = () => {
           viewport={{ once: true }}
           className="mb-5 text-center md:mb-8"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold mb-3 bg-gradient-to-r from-primary-500 to-primary-600 dark:from-blue-400 dark:to-blue-300 bg-clip-text text-transparent">
+          <h2 className="text-3xl sm:text-4xl font-bold mb-3 text-[#0f2557] dark:text-white">
             Book Appointment
           </h2>
           <div className="h-1 w-16 md:w-20 bg-gradient-to-r from-primary-500 to-primary-600 mx-auto rounded-full"></div>

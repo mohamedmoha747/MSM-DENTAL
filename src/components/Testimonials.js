@@ -125,10 +125,10 @@ const Testimonials = () => {
         ) : (
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {preview.map((item) => (
-              <article key={item._id} className="flex flex-col rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+              <article key={item._id} className="flex flex-col rounded-[28px] bg-white p-6 shadow-[0_18px_40px_rgba(15,37,87,0.12)]">
                 <Stars rating={item.rating} />
                 <p className="mt-4 line-clamp-4 text-sm leading-relaxed text-gray-700">"{item.review}"</p>
-                <p className="mt-4 text-sm font-semibold text-gray-950">{item.name}</p>
+                <p className="mt-4 font-heading text-base font-bold text-[#0f2557]">{item.name}</p>
                 {(item.city || item.branch) && (
                   <p className="mt-1 text-xs text-gray-500">{[item.city, item.branch].filter(Boolean).join(' · ')}</p>
                 )}

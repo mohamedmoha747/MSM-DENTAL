@@ -419,12 +419,16 @@ const TreatmentDetails = () => {
           alt={treatment.title || treatment.name}
           className="absolute inset-0 h-full w-full object-cover brightness-90"
         />
-        <div className="absolute inset-0 bg-slate-950/40"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-950/55 via-slate-950/45 to-slate-950/65"></div>
         <div className="absolute inset-0 flex items-center justify-center px-4">
           <div className="text-center max-w-3xl">
-            <p className="text-lg uppercase tracking-[0.3em] text-white mb-3">Treatment Details</p>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-white">{treatment.title || treatment.name}</h1>
-            <p className="mt-4 text-base sm:text-lg text-slate-100 leading-7">
+            <p className="inline-block rounded-full border border-white/25 bg-white/15 px-4 py-1 text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-blue-100 backdrop-blur-sm mb-3">
+              Treatment Details
+            </p>
+            <h1 className="font-heading text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-tight text-white drop-shadow-[0_2px_10px_rgba(15,23,42,0.45)]">
+              {treatment.title || treatment.name}
+            </h1>
+            <p className="mt-3 sm:mt-4 mx-auto max-w-2xl text-sm sm:text-base md:text-lg font-normal text-blue-50/95 leading-relaxed drop-shadow-[0_1px_6px_rgba(15,23,42,0.45)]">
               {treatment.shortDescription || treatment.description}
             </p>
           </div>
@@ -447,16 +451,16 @@ const TreatmentDetails = () => {
 
         <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="space-y-8">
-            <div className="rounded-3xl bg-white dark:bg-slate-900 p-8 shadow-lg">
-              <h3 className="text-2xl font-semibold mb-4">Overview</h3>
+            <div className="rounded-[28px] bg-white p-8 shadow-[0_18px_40px_rgba(15,37,87,0.12)] dark:bg-slate-900">
+              <h3 className="font-heading text-2xl font-bold text-[#0f2557] dark:text-white mb-4">Overview</h3>
               <p className="leading-8 text-slate-600 dark:text-slate-300">
                 {treatment.longDescription || treatment.description}
               </p>
             </div>
 
             {treatment.procedure && (
-              <div className="rounded-3xl bg-white dark:bg-slate-900 p-8 shadow-lg">
-                <h3 className="text-2xl font-semibold mb-4">Procedure</h3>
+              <div className="rounded-[28px] bg-white p-8 shadow-[0_18px_40px_rgba(15,37,87,0.12)] dark:bg-slate-900">
+                <h3 className="font-heading text-2xl font-bold text-[#0f2557] dark:text-white mb-4">Procedure</h3>
                 <ol className="space-y-4 list-decimal list-inside text-slate-600 dark:text-slate-300">
                   {treatment.procedure.map((step, index) => (
                     <li key={index} className="leading-7">
@@ -470,8 +474,8 @@ const TreatmentDetails = () => {
 
           <div className="space-y-8">
             {treatment.benefits && (
-              <div className="rounded-3xl bg-white dark:bg-slate-900 p-8 shadow-lg">
-                <h3 className="text-2xl font-semibold mb-4">Benefits</h3>
+              <div className="rounded-[28px] bg-white p-8 shadow-[0_18px_40px_rgba(15,37,87,0.12)] dark:bg-slate-900">
+                <h3 className="font-heading text-2xl font-bold text-[#0f2557] dark:text-white mb-4">Benefits</h3>
                 <ul className="space-y-4 text-slate-600 dark:text-slate-300">
                   {treatment.benefits.map((benefit, index) => (
                     <li key={index} className="flex items-start gap-3 leading-7">
@@ -485,8 +489,8 @@ const TreatmentDetails = () => {
               </div>
             )}
 
-            <div className="rounded-3xl bg-white dark:bg-slate-900 p-8 shadow-lg">
-              <h3 className="text-2xl font-semibold mb-4">Next steps</h3>
+            <div className="rounded-[28px] bg-white p-8 shadow-[0_18px_40px_rgba(15,37,87,0.12)] dark:bg-slate-900">
+              <h3 className="font-heading text-2xl font-bold text-[#0f2557] dark:text-white mb-4">Next steps</h3>
               <p className="text-slate-600 dark:text-slate-300 leading-7">
                 Start with a free consultation and let our team guide you to the best treatment plan for your smile.
               </p>
