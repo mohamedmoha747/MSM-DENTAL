@@ -100,7 +100,7 @@ const Footer = () => {
               </li>
               <li className="flex items-start space-x-2">
                 <span className="text-sm md:text-base">🕐</span>
-                <span className="text-sm md:text-base">Mon-Sat: 9AM-6PM</span>
+                <span className="text-sm md:text-base">Pattukkottai 9:30 AM – 1:00 PM · Adirampattinam Fri & Sun morning, daily evening</span>
               </li>
             </ul>
           </motion.div>

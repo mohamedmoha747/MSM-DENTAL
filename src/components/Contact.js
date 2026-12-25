@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Building2, Clock3, Mail, Map, MapPin, Phone } from 'lucide-react';
 
 const Contact = () => {
   const branches = [
@@ -10,16 +11,34 @@ const Contact = () => {
       address: 'No. 95, S.R.V Complex, Nadimuthu Nagar, Pattukkottai',
       phone: '+91 843 843 6757',
       email: 'pattukkottai@msmdental.com',
-      hours: 'Mon-Sat: 9AM-6PM',
-      icon: '📍'
+      hours: 'Mon, Tue, Wed, Thu & Sat · 9:30 AM – 1:00 PM',
     },
     {
       name: 'Adirampattinam Branch',
       address: 'No. 25B/70, Old Post Office Road, Adirampattinam',
       phone: '+91 900 333 2337',
       email: 'adirampattinam@msmdental.com',
-      hours: 'Mon-Sat: 9AM-6PM',
-      icon: '🏥'
+      hours: ['Fri & Sun 9:30 AM – 1:00 PM', 'Daily 5:00 PM – 8:00 PM'],
+    },
+  ];
+
+  const inquiries = [
+    {
+      label: 'Primary',
+      value: '+91 843 843 6757',
+      href: 'tel:+918438436757',
+      icon: Phone,
+    },
+    {
+      label: 'Email',
+      value: 'info@msmdental.com',
+      href: 'mailto:info@msmdental.com',
+      icon: Mail,
+    },
+    {
+      label: 'Working Hours',
+      value: 'Pattukkottai 9:30 AM – 1:00 PM · Adirampattinam Fri & Sun morning and daily evening',
+      icon: Clock3,
     },
   ];
 
@@ -28,121 +47,148 @@ const Contact = () => {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2,
+        staggerChildren: 0.12,
       },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, y: 16 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.6 },
+      transition: { duration: 0.45 },
     },
   };
 
   return (
-    <section id="contact" className="scroll-mt-24 py-16 md:py-20 lg:py-24 px-4 bg-white dark:bg-slate-900">
+    <section id="contact" className="scroll-mt-24 bg-white px-4 py-14 dark:bg-slate-900 md:py-20">
       <div className="container mx-auto max-w-6xl">
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="text-center mb-12 md:mb-16"
+          className="mb-10 text-center md:mb-12"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-[#0f2557] dark:text-white">
+          <h2 className="font-heading text-3xl font-bold tracking-tight text-[#0f2557] dark:text-white sm:text-4xl md:text-5xl">
             Contact Us
           </h2>
-          <div className="h-1 w-16 md:w-20 bg-gradient-to-r from-primary-500 to-primary-600 mx-auto rounded-full"></div>
-          <p className="text-gray-600 dark:text-gray-400 mt-4 md:mt-6 text-base md:text-lg">
+          <div className="mx-auto mt-3 h-1 w-12 rounded-full bg-[#0f2557] dark:bg-blue-400" />
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-slate-600 dark:text-slate-300 md:text-base">
             Feel free to contact us or visit our clinics.
           </p>
         </motion.div>
 
-        {/* Branches */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-12"
+          className="mb-10 grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6"
         >
-          {branches.map((branch, index) => (
-            <motion.div
-              key={index}
+          {branches.map((branch) => (
+            <motion.article
+              key={branch.name}
               variants={itemVariants}
-              whileHover={{ y: -5 }}
-              className="rounded-[28px] bg-white p-6 shadow-[0_18px_40px_rgba(15,37,87,0.12)] transition-all duration-300 hover:-translate-y-1 dark:bg-slate-800 space-y-3 md:space-y-4"
+              className="rounded-[28px] border border-blue-100 bg-white p-5 shadow-[0_14px_36px_rgba(15,37,87,0.08)] dark:border-slate-700 dark:bg-slate-800 md:p-6"
             >
-              <div className="flex items-start space-x-3">
-                <span className="text-3xl md:text-4xl">{branch.icon}</span>
-                <div className="flex-1">
-                  <h3 className="font-heading text-xl font-bold text-[#0f2557] dark:text-white md:text-2xl">
+              <div className="flex items-start gap-3">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#0f2557] text-white">
+                  <Building2 className="h-5 w-5" />
+                </span>
+                <div className="min-w-0">
+                  <h3 className="font-heading text-lg font-bold text-[#0f2557] dark:text-white md:text-xl">
                     {branch.name}
                   </h3>
-                  <p className="text-sm md:text-base text-gray-600 dark:text-gray-400 mt-2">
-                    {branch.address}
+                  <p className="mt-1 flex items-start gap-1.5 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
+                    <span>{branch.address}</span>
                   </p>
                 </div>
               </div>
 
-              <div className="space-y-2 pt-3 md:pt-4 border-t border-gray-200 dark:border-slate-700">
-                <div className="flex items-center space-x-2">
-                  <span className="text-primary-500 dark:text-blue-400 font-semibold text-sm md:text-base">📞</span>
-                  <a href={`tel:${branch.phone}`} className="text-sm md:text-base text-gray-700 dark:text-gray-300 hover:text-primary-500 dark:hover:text-blue-400">
-                    {branch.phone}
-                  </a>
+              <div className="mt-4 space-y-3 border-t border-slate-100 pt-4 dark:border-slate-700">
+                <a
+                  href={`tel:${branch.phone}`}
+                  className="flex items-center gap-3 text-sm text-slate-700 transition hover:text-[#0f2557] dark:text-slate-200"
+                >
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-50 text-[#0f2557] dark:bg-slate-700 dark:text-blue-300">
+                    <Phone className="h-4 w-4" />
+                  </span>
+                  {branch.phone}
+                </a>
+                <a
+                  href={`mailto:${branch.email}`}
+                  className="flex items-center gap-3 text-sm text-slate-700 transition hover:text-[#0f2557] dark:text-slate-200"
+                >
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-50 text-[#0f2557] dark:bg-slate-700 dark:text-blue-300">
+                    <Mail className="h-4 w-4" />
+                  </span>
+                  {branch.email}
+                </a>
+                <div className="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-200">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[#0f2557] dark:bg-slate-700 dark:text-blue-300">
+                    <Clock3 className="h-4 w-4" />
+                  </span>
+                  <div className="pt-1.5 leading-6">
+                    {(Array.isArray(branch.hours) ? branch.hours : [branch.hours]).map((line) => (
+                      <p key={line}>{line}</p>
+                    ))}
+                  </div>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <span className="text-primary-500 dark:text-blue-400 font-semibold text-sm md:text-base">✉️</span>
-                  <a href={`mailto:${branch.email}`} className="text-sm md:text-base text-gray-700 dark:text-gray-300 hover:text-primary-500 dark:hover:text-blue-400">
-                    {branch.email}
-                  </a>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <span className="text-blue-600 dark:text-blue-400 font-semibold text-sm md:text-base">🕐</span>
-                  <p className="text-sm md:text-base text-gray-700 dark:text-gray-300">
-                    {branch.hours}
-                  </p>
-                </div>
+                <button
+                  type="button"
+                  className="mt-1 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#0f2557] text-sm font-semibold text-white shadow-lg shadow-blue-900/20 transition hover:bg-[#16357a]"
+                >
+                  <Map className="h-4 w-4" />
+                  View on Google Maps
+                </button>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </motion.div>
 
-        {/* Main Contact Info */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="card-hover text-center max-w-2xl mx-auto"
+          className="mx-auto max-w-4xl"
         >
-          <h3 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">
+          <h3 className="mb-5 text-center font-heading text-xl font-bold text-[#0f2557] dark:text-white md:text-2xl">
             General Inquiries
           </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            <div>
-              <p className="text-blue-600 dark:text-blue-400 font-bold text-2xl mb-2">📞</p>
-              <p className="text-gray-600 dark:text-gray-400">Primary</p>
-              <a href="tel:+918438436757" className="text-gray-900 dark:text-white font-semibold">
-                +91 843 843 6757
-              </a>
-            </div>
-            <div>
-              <p className="text-blue-600 dark:text-blue-400 font-bold text-2xl mb-2">✉️</p>
-              <p className="text-gray-600 dark:text-gray-400">Email</p>
-              <a href="mailto:info@msmdental.com" className="text-gray-900 dark:text-white font-semibold">
-                info@msmdental.com
-              </a>
-            </div>
-            <div>
-              <p className="text-blue-600 dark:text-blue-400 font-bold text-2xl mb-2">🕐</p>
-              <p className="text-gray-600 dark:text-gray-400">Working Hours</p>
-              <p className="text-gray-900 dark:text-white font-semibold">
-                Mon-Sat 9AM-6PM
-              </p>
-            </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {inquiries.map((item) => {
+              const Icon = item.icon;
+              const content = (
+                <>
+                  <span className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0f2557] text-white">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                    {item.label}
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-[#0f2557] dark:text-white">{item.value}</p>
+                </>
+              );
+
+              return item.href ? (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className="rounded-[24px] border border-blue-100 bg-white px-4 py-5 text-center shadow-[0_10px_28px_rgba(15,37,87,0.06)] transition hover:-translate-y-0.5 dark:border-slate-700 dark:bg-slate-800"
+                >
+                  {content}
+                </a>
+              ) : (
+                <div
+                  key={item.label}
+                  className="rounded-[24px] border border-blue-100 bg-white px-4 py-5 text-center shadow-[0_10px_28px_rgba(15,37,87,0.06)] dark:border-slate-700 dark:bg-slate-800"
+                >
+                  {content}
+                </div>
+              );
+            })}
           </div>
         </motion.div>
       </div>

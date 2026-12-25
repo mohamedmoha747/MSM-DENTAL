@@ -8,6 +8,11 @@ export const doctorAvailability = {
         intervals: [{ start: '09:30', end: '13:00' }],
       },
       {
+        days: ['Friday', 'Sunday'],
+        branches: ['Adirampattinam'],
+        intervals: [{ start: '09:30', end: '13:00' }],
+      },
+      {
         days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
         branches: ['Adirampattinam'],
         intervals: [{ start: '17:00', end: '20:15' }],
